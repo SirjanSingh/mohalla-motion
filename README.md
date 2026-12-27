@@ -11,6 +11,7 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-1f6f54" alt="Python 3.9 or newer"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-1f6f54" alt="Pull requests welcome"></a>
   <a href="https://github.com/SirjanSingh/mohalla-motion"><img src="https://img.shields.io/github/stars/SirjanSingh/mohalla-motion?style=flat&color=a8321c" alt="GitHub stars"></a>
+  <a href="https://youtube.com/@astropaajii?sub_confirmation=1"><img src="https://img.shields.io/badge/YouTube-Subscribe-e3203b?logo=youtube&logoColor=white" alt="Subscribe on YouTube"></a>
 </p>
 
 <p align="center">
@@ -19,7 +20,8 @@
   <a href="#gallery">Gallery</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#commands">Commands</a> ·
-  <a href="#help">Help</a>
+  <a href="#help">Help</a> ·
+  <a href="https://youtube.com/@astropaajii?sub_confirmation=1">YouTube tutorials</a>
 </p>
 
 <p align="center">
@@ -63,6 +65,8 @@ Use the mohalla-motion skill. Write SIMRAN on the wall.
 Use your own name in place of SIMRAN. You see a picture first. Say yes, and it makes the full video and tells you where it is saved.
 
 **Step 4.** Post it on Instagram and add the song there. The video has no sound.
+
+**Prefer to learn by watching?** [Subscribe on YouTube](https://youtube.com/@astropaajii?sub_confirmation=1) for tutorials on making Reels like this.
 
 <details>
 <summary><b>Shortcuts for each app</b></summary>
@@ -113,6 +117,8 @@ SIMRAN ki jagah apna naam likho. Pehle ek photo dikhegi. Pasand aaye to "yes" bo
 **Step 4.** Video Instagram par daalo aur gaana wahin add karo.
 
 Kahin atak gaye? Error copy karke usi chat mein paste karo aur likho: `Ye error aaya, fix karo`.
+
+**Video dekh kar seekhna hai?** Tutorials ke liye [YouTube par subscribe karo](https://youtube.com/@astropaajii?sub_confirmation=1).
 
 ## Gallery
 
@@ -249,7 +255,7 @@ If someone asked you to install this:
 
 ## Made by
 
-[Sirjan Singh](https://github.com/SirjanSingh), [@paaji_trains_ai](https://www.instagram.com/paaji_trains_ai/). Tag me when you post one, I want to see it. If it helped you, a star helps other people find it.
+[Sirjan Singh](https://github.com/SirjanSingh), [@paaji_trains_ai](https://www.instagram.com/paaji_trains_ai/). Tutorials are on [YouTube](https://youtube.com/@astropaajii?sub_confirmation=1). Tag me when you post one, I want to see it. If it helped you, a star helps other people find it.
 
 ## License
 
