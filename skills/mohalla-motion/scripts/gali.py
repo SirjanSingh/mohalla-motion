@@ -341,6 +341,8 @@ def main():
         raise SystemExit(0 if doctor() else 1)
     if not a.target:
         die("this command needs a %s" % ("song" if a.command == "beat" else "folder, such as my-gali"))
+    if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        die("FFmpeg is missing, and it makes the pictures and the video. Install it from ffmpeg.org, close this app, open it again and run the same command")
     if a.command == "beat":
         import beat
         found = beat.beats(a.target, a.start, a.seconds or 6)
