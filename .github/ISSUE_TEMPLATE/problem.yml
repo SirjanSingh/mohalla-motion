@@ -1,0 +1,30 @@
+name: Something doesn't work
+description: Tell us where you got stuck. Hinglish is fine.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Paste the error if there is one.
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options: [Claude Code, Codex, Antigravity, Another app, I ran the commands myself]
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Which computer?
+      options: [Windows, Mac, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What does "doctor" say?
+      description: Ask your AI app to run the mohalla-motion doctor command, then paste the answer here.

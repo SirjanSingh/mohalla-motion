@@ -1,0 +1,52 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  code-version:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.13"]
+        include:
+          - os: ubuntu-latest
+            python: "3.9"
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONIOENCODING: utf-8
+      GALI: skills/mohalla-motion/scripts/gali.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install FFmpeg
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          elif [ "$RUNNER_OS" = macOS ]; then brew install --quiet ffmpeg
+          else choco install ffmpeg -y --no-progress; fi
+      - name: Set up
+        run: python $GALI setup
+      - name: One name
+        run: python $GALI still name --name SIMRAN --draw code
+      - name: Lyrics in English and Hindi
+        run: |
+          printf 'chai garam hai\nगली में कोई\n' > words.txt
+          python $GALI still lyrics --lyrics words.txt --draw code
+      - name: A small video
+        run: python $GALI preview name --draw code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pictures-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            name/*.jpg
+            name/*.mp4
+            lyrics/*.jpg

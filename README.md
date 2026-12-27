@@ -1,12 +1,92 @@
-# Mohalla Motion
+<p align="center">
+  <img src="docs/banner.webp" width="100%" alt="Three walls in a 3D lane. The names PAAJI, MOHALLA MOTION and ROHAN & TARA are on them in big letters">
+</p>
 
-**Put a name or a song's lyrics on a wall in a 3D gali. You tell your AI app what you want, and it makes the Reel on your own computer.**
+<h1 align="center">Mohalla Motion</h1>
 
-![A dark lane at night. A window lights up, then a name appears on the wall](docs/hero.webp)
+<p align="center"><b>Put a name or a song's lyrics on a wall in a 3D gali.</b><br>Say what you want in plain words. Your AI app makes the Reel on your own computer.</p>
 
-Works with **Claude Code**, **Codex** and **Antigravity**. You only need one of them.
+<p align="center">
+  <a href="https://github.com/SirjanSingh/mohalla-motion/actions/workflows/test.yml"><img src="https://github.com/SirjanSingh/mohalla-motion/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb52e" alt="MIT license"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-1f6f54" alt="Python 3.9 or newer"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-1f6f54" alt="Pull requests welcome"></a>
+  <a href="https://github.com/SirjanSingh/mohalla-motion/stargazers"><img src="https://img.shields.io/github/stars/SirjanSingh/mohalla-motion?style=flat&color=a8321c" alt="GitHub stars"></a>
+</p>
 
-**[Hinglish mein padho](#hinglish-mein)** · **[English](#start-here)**
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#hinglish-mein"><b>Hinglish mein padho</b></a> ·
+  <a href="#gallery">Gallery</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#help">Help</a>
+</p>
+
+<p align="center">
+  <img src="docs/hero.webp" width="300" alt="The camera moves down a dark lane at night. A window lights up, then a name appears on the wall">
+</p>
+
+## What you get
+
+- **Works with Claude Code, Codex and Antigravity.** You only need one of them.
+- **No editing and no coding.** You type a message and check a picture.
+- **Names and full lyrics**, in English and Hindi, up to 3 minutes.
+- **Three moods and three camera moves**, and any letter colour.
+- **Lands on the beat.** Give it your song and it finds a strong beat.
+- **No graphics card? Still works.** It draws with code instead of Blender.
+- **Runs on your computer.** No AI video credits, no watermark.
+
+## Quick start
+
+![1. Say it in your AI app. 2. Check the picture. 3. Get your Reel](docs/steps.webp)
+
+> [!IMPORTANT]
+> You need a laptop or computer. It doesn't run on a phone.
+
+**Step 1. Install one AI app** and sign in: [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/download).
+
+**Step 2. Copy this into the app's chat:**
+
+```text
+Install this skill for me and check that it works: https://github.com/SirjanSingh/mohalla-motion
+Follow the "For your AI app" steps in its README. Ask me before installing anything that is missing.
+```
+
+It checks what your computer is missing and asks before it installs anything.
+
+**Step 3. Close the app, open it again, and type:**
+
+```text
+Use the mohalla-motion skill. Write SIMRAN on the wall.
+```
+
+Use your own name in place of SIMRAN. You see a picture first. Say yes, and it makes the full video and tells you where it is saved.
+
+**Step 4.** Post it on Instagram and add the song there. The video has no sound.
+
+<details>
+<summary><b>Shortcuts for each app</b></summary>
+
+| App | You can also type |
+|---|---|
+| Claude Code | `/mohalla-motion write SIMRAN on the wall` |
+| Codex | `$mohalla-motion write SIMRAN on the wall` |
+| Antigravity | `Use the mohalla-motion skill. Write SIMRAN on the wall.` |
+
+</details>
+
+<details>
+<summary><b>What it uses</b></summary>
+
+Your AI app sets these up with you. All are free.
+
+- [Python 3.9 or newer](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html)
+- [Blender 4.2 or newer](https://www.blender.org/download/), only if you have a graphics card
+
+The AI app itself may need a paid plan. Claude Code does.
+
+</details>
 
 ## Hinglish mein
 
@@ -35,51 +115,19 @@ SIMRAN ki jagah apna naam likho. Pehle ek photo dikhegi. Pasand aaye to "yes" bo
 
 Kahin atak gaye? Error copy karke usi chat mein paste karo aur likho: `Ye error aaya, fix karo`.
 
-## Start here
+## Gallery
 
-You don't need to know coding or Blender. It's copy and paste. **You need a laptop or computer. It doesn't run on a phone.**
+Every picture here was made with this tool. The words below each one are what you say.
 
-**Step 1. Install one AI app** and sign in: [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/download).
+![Six walls: SIMRAN at night, chai time in Hindi at sunset, ROHAN & TARA in rain, PAAJI in yellow, namaste in Hindi in rain, and MUMMY KA GHAR](docs/gallery.webp)
 
-**Step 2. Copy this into the app's chat:**
+### Pick where the camera starts
 
-```text
-Install this skill for me and check that it works: https://github.com/SirjanSingh/mohalla-motion
-Follow the "For your AI app" steps in its README. Ask me before installing anything that is missing.
-```
+It always ends on the name.
 
-It checks what your computer is missing and asks before it installs anything.
+![Three starting views: a table with chai, hanging lanterns, and the lane](docs/cameras.webp)
 
-**Step 3. Close the app, open it again, and type:**
-
-```text
-Use the mohalla-motion skill. Write SIMRAN on the wall.
-```
-
-Use your own name in place of SIMRAN. You see a picture first. Say yes, and it makes the full video and tells you where it is saved.
-
-**Step 4.** Post it on Instagram and add the song there. The video has no sound.
-
-### Shortcuts
-
-| App | You can also type |
-|---|---|
-| Claude Code | `/mohalla-motion write SIMRAN on the wall` |
-| Codex | `$mohalla-motion write SIMRAN on the wall` |
-| Antigravity | `Use the mohalla-motion skill. Write SIMRAN on the wall.` |
-
-### What it uses
-
-Your AI app sets these up with you. All are free.
-
-- [Python 3.9 or newer](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html)
-- [Blender 4.2 or newer](https://www.blender.org/download/), only if you have a graphics card. Without one, the video is made with code
-
-The AI app itself may need a paid plan. Claude Code does.
-
-## Change one thing
-
-![The same gali at night, at sunset and in rain](docs/moods.webp)
+### Change one thing
 
 | You want | Say |
 |---|---|
@@ -89,7 +137,7 @@ The AI app itself may need a paid plan. Claude Code does.
 | Another colour | `Make the letters pink` |
 | Your song's beat | `Use song.mp3 from 0:42 and show the name on a big beat` |
 
-## Put lyrics on the wall
+## Lyrics on the wall
 
 ```text
 Use the mohalla-motion skill. Put these lyrics on the wall, one line at a time, with song.mp3 from 0:42: (paste the lines)
@@ -101,13 +149,80 @@ The words belong to whoever wrote the song, so check that you're allowed to post
 
 ## How it works
 
-1. **Build.** Code places the walls, windows, plants and lanterns.
-2. **Light.** The lane stays dark, so your eye goes to one window.
-3. **Move.** The camera makes one slow move and settles on the name.
-4. **Beat.** The name lands on the second you choose.
-5. **Export.** You get a 1080 x 1920 video at 30 fps.
+![Four steps: a grey 3D model of the lane, the dark lane, one window lit, and the name on the wall](docs/build.webp)
 
-## Five things that make any 3D Reel look better
+```mermaid
+flowchart TD
+    A["You: write SIMRAN on the wall"] --> B["Your AI app reads SKILL.md"]
+    B --> C["letters.py<br/>turns the words into 3D letters"]
+    S["Your song (optional)"] --> D["beat.py<br/>finds a strong beat"]
+    C --> E{"Graphics card<br/>and Blender?"}
+    D --> E
+    E -- Yes --> F["scene.py + stage.py<br/>full 3D in Blender"]
+    E -- No --> G["flat.py<br/>drawn with code"]
+    F --> H["One picture"]
+    G --> H
+    H --> I{"You say yes?"}
+    I -- "Change it" --> B
+    I -- Yes --> J["Video: 1080 x 1920, 30 fps"]
+    J --> K["Checks: size, length,<br/>words inside the safe area"]
+```
+
+### Blender or code?
+
+| | With Blender | With code |
+|---|---|---|
+| Graphics card | Needed | Not needed |
+| One picture | About 20 seconds | A few seconds |
+| A 6 second Reel | About 10 minutes | About 1 minute |
+| Look | Full 3D light and shadows | A little flatter |
+| Camera | Moves through the lane | Moves less |
+
+Times are from one Windows 11 laptop with an RTX 4050. Yours will differ.
+
+### What's inside
+
+```text
+skills/mohalla-motion/
+  SKILL.md          what your AI app reads
+  scripts/
+    gali.py         the command you run
+    scene.py        the lane, its lights and camera moves
+    stage.py        3D shapes, words and export for Blender
+    flat.py         the version drawn with code
+    letters.py      words into clean letter shapes, English and Hindi
+    beat.py         finds strong beats in a song
+  lane/             finished pictures of the lane, used by flat.py
+  fonts/            Baloo 2
+```
+
+## Commands
+
+Your AI app runs these for you. You can also run them yourself.
+
+```bash
+cd skills/mohalla-motion/scripts
+python gali.py setup                          # once
+python gali.py still my-gali --name SIMRAN    # one picture
+python gali.py preview my-gali                # small, quick video
+python gali.py final my-gali                  # the full Reel
+```
+
+On Mac and Linux, type `python3`.
+
+| Option | What it does | Values |
+|---|---|---|
+| `--name` | A name or short phrase | Up to 24 characters |
+| `--lyrics` | A text file with one line per sung line | `.txt` or `.lrc` |
+| `--mood` | Light and weather | `night`, `sunset`, `rain` |
+| `--camera` | Where the camera starts | `push`, `cup`, `lantern` |
+| `--colour` | Colour of the letters | A hex code, such as `ff9ec4` |
+| `--song`, `--song-start` | Finds the beat in your song | A file, and a time in seconds |
+| `--beat` | When the name appears | Seconds |
+| `--seconds` | Length | 4 to 10, or up to 180 for lyrics |
+| `--draw` | How it is drawn | `blender`, `code` |
+
+## Tips for a better Reel
 
 1. Use one main light. If everything glows, nothing stands out.
 2. Put something close to the camera, like a wire or a cup.
@@ -115,11 +230,7 @@ The words belong to whoever wrote the song, so check that you're allowed to post
 4. Leave the name still long enough to read.
 5. Check one picture before you make the full video.
 
-## Tested on
-
-Windows 11 with Blender 5.1 and an RTX 4050 laptop. There, one picture took about 20 seconds and the full 6 second video about 10 minutes. Without Blender, using only code, the same 6 second video took about 1 minute on that laptop. It looks a little flatter and the camera moves less. Mac and Linux should work but have not been tried yet.
-
-## If something goes wrong
+## Help
 
 | Problem | Say to your AI app |
 |---|---|
@@ -129,6 +240,10 @@ Windows 11 with Blender 5.1 and an RTX 4050 laptop. There, one picture took abou
 | The name is hard to read | `Make the letters brighter` |
 | The name comes late | `Show the name 0.2 seconds earlier` |
 | Something else | Paste the error, or [open an issue](https://github.com/SirjanSingh/mohalla-motion/issues) |
+
+## Contributing
+
+New moods, camera moves, fonts and fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Made a Reel? [Show it here](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=made-a-reel.yml).
 
 ## For your AI app
 
@@ -150,6 +265,8 @@ If someone asked you to install this:
 
 ## Made by
 
-[Sirjan Singh](https://github.com/SirjanSingh), [@paaji_trains_ai](https://www.instagram.com/paaji_trains_ai/). Made one? Tag me, I want to see it. If it helped, a star helps other people find it.
+[Sirjan Singh](https://github.com/SirjanSingh), [@paaji_trains_ai](https://www.instagram.com/paaji_trains_ai/). Tag me when you post one, I want to see it. If it helped you, a star helps other people find it.
+
+## License
 
 The code is [MIT](LICENSE). The font is [Baloo 2](https://fonts.google.com/specimen/Baloo+2), under the [SIL Open Font License](skills/mohalla-motion/fonts/OFL.txt). Not affiliated with Blender, Instagram, Anthropic, OpenAI or Google.

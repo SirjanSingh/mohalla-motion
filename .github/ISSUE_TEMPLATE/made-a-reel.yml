@@ -1,0 +1,14 @@
+name: I made a Reel
+description: Share what you made.
+labels: [showcase]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to your Reel
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: What did you say to make it?
