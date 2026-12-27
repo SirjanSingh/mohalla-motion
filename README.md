@@ -162,7 +162,7 @@ The words belong to whoever wrote the song, so check that you're allowed to post
 | Look | Full 3D light and shadows | A little flatter |
 | Camera | Moves through the lane | Moves less |
 
-Times are from one Windows 11 laptop with an RTX 4050. Yours will differ. Mac and Linux should work but have not been tested yet. If you try one, [tell us how it went](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=problem.yml).
+Times are from one Windows 11 laptop with an RTX 4050. Yours will differ. The code version is also tested on Ubuntu 24.04. Blender on Linux, and anything on a Mac, should work but have not been tested yet. If you try one, [tell us how it went](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=problem.yml).
 
 ### What's inside
 
