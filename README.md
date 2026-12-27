@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb52e" alt="MIT license"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-1f6f54" alt="Python 3.9 or newer"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-1f6f54" alt="Pull requests welcome"></a>
-  <a href="https://github.com/SirjanSingh/mohalla-motion/stargazers"><img src="https://img.shields.io/github/stars/SirjanSingh/mohalla-motion?style=flat&color=a8321c" alt="GitHub stars"></a>
+  <a href="https://github.com/SirjanSingh/mohalla-motion"><img src="https://img.shields.io/github/stars/SirjanSingh/mohalla-motion?style=flat&color=a8321c" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -162,7 +162,7 @@ The words belong to whoever wrote the song, so check that you're allowed to post
 | Look | Full 3D light and shadows | A little flatter |
 | Camera | Moves through the lane | Moves less |
 
-Times are from one Windows 11 laptop with an RTX 4050. Yours will differ.
+Times are from one Windows 11 laptop with an RTX 4050. Yours will differ. Mac and Linux should work but have not been tested yet. If you try one, [tell us how it went](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=problem.yml).
 
 ### What's inside
 
