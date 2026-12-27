@@ -7,7 +7,6 @@
 <p align="center"><b>Put a name or a song's lyrics on a wall in a 3D gali.</b><br>Say what you want in plain words. Your AI app makes the Reel on your own computer.</p>
 
 <p align="center">
-  <a href="https://github.com/SirjanSingh/mohalla-motion/actions/workflows/test.yml"><img src="https://github.com/SirjanSingh/mohalla-motion/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb52e" alt="MIT license"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-1f6f54" alt="Python 3.9 or newer"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-1f6f54" alt="Pull requests welcome"></a>
@@ -151,22 +150,7 @@ The words belong to whoever wrote the song, so check that you're allowed to post
 
 ![Four steps: a grey 3D model of the lane, the dark lane, one window lit, and the name on the wall](docs/build.webp)
 
-```mermaid
-flowchart TD
-    A["You: write SIMRAN on the wall"] --> B["Your AI app reads SKILL.md"]
-    B --> C["letters.py<br/>turns the words into 3D letters"]
-    S["Your song (optional)"] --> D["beat.py<br/>finds a strong beat"]
-    C --> E{"Graphics card<br/>and Blender?"}
-    D --> E
-    E -- Yes --> F["scene.py + stage.py<br/>full 3D in Blender"]
-    E -- No --> G["flat.py<br/>drawn with code"]
-    F --> H["One picture"]
-    G --> H
-    H --> I{"You say yes?"}
-    I -- "Change it" --> B
-    I -- Yes --> J["Video: 1080 x 1920, 30 fps"]
-    J --> K["Checks: size, length,<br/>words inside the safe area"]
-```
+![Flow: you say it, your AI app runs the commands, the words and beat are prepared, Blender or code draws one picture, you say yes or change something, the video is made and checked](docs/flow.webp)
 
 ### Blender or code?
 
