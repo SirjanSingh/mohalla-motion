@@ -1,5 +1,6 @@
 """The gali. Runs inside Blender (4.2 or newer), started by gali.py:
   blender -b --factory-startup -P scene.py -- settings.json OUT_FOLDER still|preview|final [frame,frame,...]
+"plate" instead of "still" draws the empty lane in three lights, for flat.py to use on computers without a graphics card.
 x is right, y goes down the lane, z is up. 1 unit = 1 metre. The name hangs on the end wall at y = 14."""
 import json
 import math
@@ -7,16 +8,10 @@ import os
 import random
 import sys
 
-import bmesh
-import bpy
-from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stage import *  # noqa: E402,F403  the tools every scene shares
 
-SET, OUT, MODE = sys.argv[sys.argv.index("--") + 1:][:3]
-PICK = sys.argv[sys.argv.index("--") + 4:]
-S = json.load(open(SET, encoding="utf-8"))
-FPS, WALL = 30, 14.0
-FRAMES = round(S["seconds"] * FPS)
-BEAT = S["beat"]
+WALL = 14.0
 rnd = random.Random(S.get("seed", 7))
 
 # ---------------------------------------------------------------- moods: change these numbers to make your own
@@ -32,140 +27,6 @@ CAMERAS = {
     "lantern": [(0, (.5, -1.5, 6.3), (-.2, 7, 5.3)), (1, (0, 3.1, 2.1), (0, 14, 4.05))],
 }
 M = MOODS[S["mood"]]
-
-bpy.ops.wm.read_factory_settings(use_empty=True)
-sc = bpy.context.scene
-col = sc.collection
-
-
-def rgb(h, a=1):
-    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c) + (a,)
-
-
-def ease(u):
-    u = min(1, max(0, u))
-    return u * u * u * (u * (6 * u - 15) + 10)
-
-
-# ---------------------------------------------------------------- materials
-_mats = {}
-
-
-def mat(c, rough=.8, glow=0., worn=0., metal=0.):
-    k = (c, rough, glow, worn, metal)
-    if k in _mats:
-        return _mats[k]
-    m = bpy.data.materials.new("m")
-    m.use_nodes = True
-    n, l = m.node_tree.nodes, m.node_tree.links
-    b = n["Principled BSDF"]
-    b.inputs["Base Color"].default_value = rgb(c)
-    b.inputs["Roughness"].default_value = rough
-    b.inputs["Metallic"].default_value = metal
-    if glow:
-        b.inputs["Emission Color"].default_value = rgb(c)
-        b.inputs["Emission Strength"].default_value = glow
-    if worn:                                             # old plaster: soft patches, damp near the ground, small bumps
-        pos = n.new("ShaderNodeNewGeometry")
-        big, fine = n.new("ShaderNodeTexNoise"), n.new("ShaderNodeTexNoise")
-        big.inputs["Scale"].default_value, big.inputs["Detail"].default_value = .9, 6
-        fine.inputs["Scale"].default_value, fine.inputs["Detail"].default_value = 9, 4
-        ramp = n.new("ShaderNodeValToRGB")
-        d = rgb(c)
-        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = .36, .62
-        ramp.color_ramp.elements[0].color = tuple(x * (1 - worn) for x in d[:3]) + (1,)
-        ramp.color_ramp.elements[1].color = tuple(min(1, x * 1.12) for x in d[:3]) + (1,)
-        sep, low, mix = n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeMapRange"), n.new("ShaderNodeMix")
-        low.inputs["From Min"].default_value, low.inputs["From Max"].default_value = 0, 1.5
-        low.inputs["To Min"].default_value, low.inputs["To Max"].default_value = .45, 1
-        mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
-        mix.inputs[0].default_value = 1
-        bump = n.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = .35, .03
-        for a_, b_ in ((pos.outputs["Position"], big.inputs["Vector"]), (pos.outputs["Position"], fine.inputs["Vector"]), (big.outputs[0], ramp.inputs[0]),
-                       (pos.outputs["Position"], sep.inputs[0]), (sep.outputs["Z"], low.inputs["Value"]), (ramp.outputs[0], mix.inputs[6]),
-                       (low.outputs[0], mix.inputs[7]), (mix.outputs[2], b.inputs["Base Color"]), (fine.outputs[0], bump.inputs["Height"]),
-                       (bump.outputs[0], b.inputs["Normal"])):
-            l.new(a_, b_)
-    _mats[k] = m
-    return m
-
-
-# ---------------------------------------------------------------- simple shapes
-def add(bm, m, name="part", smooth=False):
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
-    bm.free()
-    if smooth:
-        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-    me.materials.append(m)
-    o = bpy.data.objects.new(name, me)
-    col.objects.link(o)
-    return o
-
-
-def box(x, y, z, w, d, h, m, r=.02, turn=0.):
-    """Centre x, y; bottom z; soft edges of r."""
-    bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1)
-    bmesh.ops.scale(bm, vec=(w, d, h), verts=bm.verts)
-    if r:
-        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(r, w / 3, d / 3, h / 3), segments=2, affect="EDGES", profile=.6)
-    o = add(bm, m)
-    o.location, o.rotation_euler = (x, y, z + h / 2), (0, 0, turn)
-    return o
-
-
-def ball(x, y, z, r, m, sq=(1, 1, 1)):
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=r)
-    o = add(bm, m, smooth=True)
-    o.location, o.scale = (x, y, z), sq
-    return o
-
-
-def cone(x, y, z, r1, r2, h, m, seg=24):
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r1, radius2=r2, depth=h)
-    for f in bm.faces:
-        f.smooth = len(f.verts) == 4
-    o = add(bm, m)
-    o.location = (x, y, z + h / 2)
-    return o
-
-
-def wire(pts, r, m):
-    cu = bpy.data.curves.new("wire", "CURVE")
-    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", r, 1
-    sp = cu.splines.new("POLY")
-    sp.points.add(len(pts) - 1)
-    for p, q in zip(sp.points, pts):
-        p.co = (*q, 1)
-    cu.materials.append(m)
-    o = bpy.data.objects.new("wire", cu)
-    col.objects.link(o)
-    return o
-
-
-def sag(a, b, drop, n=20):
-    return [tuple(Vector(a).lerp(Vector(b), i / n) - Vector((0, 0, drop * 4 * (i / n) * (1 - i / n)))) for i in range(n + 1)]
-
-
-def lamp(kind, x, y, z, c, w, r=.15, aim=None, cone_deg=60):
-    d = bpy.data.lights.new("lamp", kind)
-    d.color, d.energy = rgb(c)[:3], w
-    if kind in ("POINT", "SPOT"):
-        d.shadow_soft_size = r
-    if kind == "SPOT":
-        d.spot_size, d.spot_blend = math.radians(cone_deg), .7
-    o = bpy.data.objects.new("lamp", d)
-    o.location = (x, y, z)
-    if aim:
-        o.rotation_euler = (Vector(aim) - Vector((x, y, z))).to_track_quat("-Z", "Y").to_euler()
-    col.objects.link(o)
-    return o
-
 
 WOOD, DARK, CREAM, IRON = mat("5b3423", .7), mat("121019", .9), mat("e8d3b0", .75, worn=.25), mat("1c1a22", .45, metal=.6)
 LEAF = [mat(c, .7) for c in ("2f5a34", "3f7440", "274a33")]
@@ -387,46 +248,6 @@ def street_lamp(x, y):
     lamp("SPOT", x + f * .55, y, 3.22, "ffb868", 260 * M["lamp"], .1, (x + f * .8, y, 0), 118)
 
 
-# ---------------------------------------------------------------- the name
-def letters(lines):
-    """Fits the name into 3.75 x 1.55 m on the wall. Every letter is its own object, so it can pop in."""
-    W, H, gap = 3.75, 1.55 if len(lines) == 1 else 1.75, .16
-    hs = [l["box"][3] - l["box"][1] for l in lines]
-    k = min(W / max(l["box"][2] - l["box"][0] for l in lines), (H - gap * (len(lines) - 1)) / sum(hs), 1.35 / max(hs))
-    total = k * sum(hs) + gap * (len(lines) - 1)
-    m = bpy.data.materials.new("name")
-    m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = rgb(S["colour"])
-    b.inputs["Emission Color"].default_value = rgb(S["colour"])
-    b.inputs["Roughness"].default_value = .45
-    out, z = [], 4.0 + total / 2
-    for l in lines:
-        x0, y0, x1, y1 = l["box"]
-        groups = sorted({p["cluster"] for p in l["pieces"]})
-        first = max((i for _, i in out), default=-1) + 1
-        for p in l["pieces"]:
-            same = [q for r in l["pieces"] if r["cluster"] == p["cluster"] for q in r["paths"][0]]      # strokes of one letter move together
-            xs, ys = [q[0] for q in same], [q[1] for q in same]
-            cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-            cu = bpy.data.curves.new("letter", "CURVE")
-            cu.dimensions, cu.fill_mode, cu.extrude, cu.bevel_depth, cu.bevel_resolution = "2D", "BOTH", .06, .012, 2
-            for path in p["paths"]:
-                sp = cu.splines.new("POLY")
-                sp.points.add(len(path) - 1)
-                for a_, q in zip(sp.points, path):
-                    a_.co = ((q[0] - cx) * k, (q[1] - cy) * k, 0, 1)
-                sp.use_cyclic_u = True
-            cu.materials.append(m)
-            o = bpy.data.objects.new("letter", cu)
-            col.objects.link(o)
-            o.rotation_euler.x = math.pi / 2
-            o.location = ((cx - (x0 + x1) / 2) * k, WALL - .1, z - (y1 - cy) * k)
-            out.append((o, first + groups.index(p["cluster"])))
-        z -= (y1 - y0) * k + gap
-    return out, b
-
-
 # ---------------------------------------------------------------- build everything
 def world():
     w = bpy.data.worlds.new("sky")
@@ -493,7 +314,7 @@ drops = rain() if S["mood"] == "rain" else None
 sun = lamp("SUN", 0, 0, 10, M["sun"], M["sun_w"])
 sun.rotation_euler = [math.radians(a) for a in M["sun_at"]]
 sun.data.angle = .05
-NAME, name_mat = letters(S["letters"])
+words((0, WALL - .1, 4.0))
 wash = lamp("SPOT", 0, WALL - 3.4, 6.7, "ffbf73", 0, .25, (0, WALL, 3.9), 75)         # light that falls on the name
 inside_l = lamp("POINT", 0, WALL - .75, 6.6, "ffb45c", 0, .3)
 
@@ -505,7 +326,7 @@ cam.data.dof.use_dof, cam.data.dof.aperture_fstop = True, 2.0
 
 
 def camera_at(t):
-    end = min(S["seconds"] - .8, BEAT + .9)
+    end = max(2.4, min(S["seconds"] - .8, BEAT + .9))
     u = ease(t / end)
     keys = CAMERAS[S["camera"]]
     for a, b in zip(keys, keys[1:]):
@@ -515,7 +336,8 @@ def camera_at(t):
     if len(keys) > 2:
         v = v * v * (3 - 2 * v)
     p, q = Vector(a[1]).lerp(Vector(b[1]), v), Vector(a[2]).lerp(Vector(b[2]), v)
-    p.y += .05 * max(0, t - end * .8)                    # never fully stops: a slow drift
+    d = max(0, t - end * .8)                             # never fully stops: a slow drift, which fades out in a long video
+    p.y += .05 * (d if d < 8 else 8 + 3 * (1 - math.exp((8 - d) / 3)))
     p.x += .012 * math.sin(t * 1.3)
     return p, q
 
@@ -530,15 +352,8 @@ def frame(t):
     pane.inputs["Emission Strength"].default_value = .03 + 7 * w * M["glow"]
     inside_l.data.energy = 60 * w
     hit = t - BEAT
-    flash = 0 if hit < 0 else math.exp(-hit * 4.5)
+    flash = show_words(t, M["glow"])
     wash.data.energy = 130 * w + (330 * min(1, hit * 15) if hit > 0 else 0) + 700 * flash
-    name_mat.inputs["Emission Strength"].default_value = .55 * M["glow"] + 3.2 * flash
-    step = min(.05, .3 / (1 + max(i for _, i in NAME)))
-    for o, i in NAME:                                    # letters pop in, left to right; the first lands on the beat
-        u = (hit + .067 - i * step) / .3
-        s = 0 if u <= 0 else 1 if u >= 1 else 1 + 1.9 * (u - 1) ** 3 + .9 * (u - 1) ** 2
-        o.hide_render = s <= .02
-        o.scale = (max(s, .02),) * 3
     for i, b in enumerate(BULBS):
         b.data.energy = 32 * M["lamp"] * (1 + .05 * math.sin(t * 7 + i * 2))
     if drops:
@@ -546,44 +361,21 @@ def frame(t):
         drops[0].location.z, drops[1].location.z = z, z - 12
 
 
-def name_in_frame(t):
-    """The final name must sit inside the part of the picture Instagram's buttons leave free."""
+settings(exposure=.55)
+if MODE == "plate":
     from bpy_extras.object_utils import world_to_camera_view as see
-    frame(t)
+    frame(S["seconds"] - 1)
+    cam.location, cam.data.lens = CAMERAS["push"][-1][1], 15
+    cam.rotation_euler = (Vector(CAMERAS["push"][-1][2]) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    for o_ in [o for c in CARDS for o, _ in c["objects"]] + list(drops or ()):
+        o_.hide_render = True
     bpy.context.view_layer.update()
-    pts = [see(sc, cam, o.matrix_world @ Vector(c)) for o, _ in NAME for c in o.bound_box]
-    x0, x1, y0, y1 = min(p.x for p in pts), max(p.x for p in pts), 1 - max(p.y for p in pts), 1 - min(p.y for p in pts)
-    ok = x0 > .06 and x1 < .94 and y0 > .12 and y1 < .75
-    print("CHECK name %s: %.0f%% to %.0f%% across, %.0f%% to %.0f%% down" % ("PASS" if ok else "FAIL", x0 * 100, x1 * 100, y0 * 100, y1 * 100), flush=True)
-
-
-sc.render.engine = "BLENDER_EEVEE" if bpy.app.version >= (5, 0) else "BLENDER_EEVEE_NEXT"
-e = sc.eevee
-size, e.taa_render_samples, e.use_raytracing = {"still": (60, 32, True), "preview": (40, 8, False), "final": (100, 32, True)}[MODE]
-e.use_shadows = True
-e.volumetric_samples, e.volumetric_tile_size = 48, "8"
-sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, size
-sc.render.fps = FPS
-sc.render.use_persistent_data = True
-if MODE == "final":
-    sc.render.use_motion_blur, sc.render.motion_blur_shutter = False, .5
-sc.view_settings.view_transform, sc.view_settings.look = "AgX", "AgX - Medium High Contrast"
-sc.view_settings.exposure = .55
-sc.render.image_settings.file_format = "JPEG" if MODE != "final" else "PNG"
-sc.render.image_settings.color_mode = "RGB"
-sc.render.image_settings.quality = 92
-
-name_in_frame(S["seconds"] - 1 / FPS)
-todo = [int(x) for x in PICK[0].split(",")] if PICK else range(0, FRAMES)
-ext = "jpg" if MODE != "final" else "png"
-for f in todo:
-    path = os.path.join(OUT, "%04d.%s" % (f, ext))
-    if os.path.exists(path) and os.path.getsize(path):
-        continue
-    frame(f / FPS)
-    sc.render.filepath = path + ".part"
-    sc.render.use_file_extension = False
-    bpy.ops.render.render(write_still=True)
-    os.replace(path + ".part", path)                     # a stopped render never leaves half a picture behind
-    print("FRAME %d" % f, flush=True)
-print("SCENE DONE", flush=True)
+    corners = [see(sc, cam, Vector((x, WALL - .16, z))) for x, z in ((-2, 3), (2, 3), (2, 5), (-2, 5))]
+    print("WALL " + json.dumps([[round(p.x, 5), round(1 - p.y, 5)] for p in corners]))
+    for name, window, light in (("dark", 0, 0), ("window", 1, 130), ("lit", 1, 460)):
+        pane.inputs["Emission Strength"].default_value, inside_l.data.energy, wash.data.energy = .03 + 7 * window * M["glow"], 60 * window, light
+        sc.render.image_settings.file_format, sc.render.filepath = "PNG", os.path.join(OUT, "%s-%s.png" % (S["mood"], name))
+        bpy.ops.render.render(write_still=True)
+    print("SCENE DONE", flush=True)
+    sys.exit(0)
+run(frame, cam)

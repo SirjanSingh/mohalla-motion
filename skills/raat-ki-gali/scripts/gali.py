@@ -1,6 +1,6 @@
-"""Put a name on a wall in a 3D gali.
+"""Put a name, or the lyrics of a song, on a wall in a 3D gali.
 
-  python gali.py setup                        once: installs two small Python packages into ~/.raat-ki-gali
+  python gali.py setup                        once: installs three small Python packages into ~/.raat-ki-gali
   python gali.py doctor                       checks Blender, FFmpeg and Python
   python gali.py still   FOLDER --name SIMRAN one picture to approve (add --at 2.8 for another second)
   python gali.py preview FOLDER               small, fast video
@@ -8,18 +8,24 @@
   python gali.py beat    SONG [START]         lists strong beats after START seconds
 
 FOLDER keeps your settings in gali.json, so next time you only pass what changes:
-  --name TEXT        up to 24 characters, English or Hindi. A name or a short phrase, never song lyrics
+  --name TEXT        a name or a short phrase, up to 24 characters, English or Hindi
+  --lyrics FILE      instead of a name: a text file, one line of the song per line. The wall shows them one by one.
+                     Lines may start with their time in the song, [0:42.5]. Without times they are spread out evenly.
+                     The times used are saved in FOLDER/lyrics-timed.txt. Edit that file to move one line.
   --mood             night, sunset, rain
   --camera           push, cup, lantern
   --colour ffe2a8    colour of the letters
   --beat 2.6         the second when the name appears
-  --seconds 6        length, 4 to 10
+  --seconds 6        length, 4 to 10 for a name, up to 180 for lyrics
+  --draw blender     blender or code. Without this, code is used when there is no graphics card or no Blender
   --song FILE --song-start 0     finds the beat for you, and adds a sound check copy
 """
 import argparse
 import hashlib
 import json
 import os
+import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -29,8 +35,9 @@ HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get("RAAT_KI_GALI_HOME") or Path.home() / ".raat-ki-gali")
 LIBS = HOME / ("py%d%d" % sys.version_info[:2])
 sys.path.insert(0, str(LIBS))
-FPS, MAX_NAME = 30, 24
-DEFAULTS = dict(name="", mood="night", camera="push", colour="ffe2a8", beat=2.6, seconds=6.0, song=None, song_start=0.0)
+FPS, MAX_NAME, MAX_SONG = 30, 24, 180
+TIME = re.compile(r"\s*\[(?:(\d+):)?(\d+(?:\.\d+)?)\]")
+DEFAULTS = dict(name="", mood="night", camera="push", colour="ffe2a8", beat=2.6, seconds=None, lyrics=False, draw=None, song=None, song_start=0.0)
 for stream in (sys.stdout, sys.stderr):
     stream.reconfigure(encoding="utf-8", errors="replace")
 
@@ -47,8 +54,20 @@ def blender():
     return next((p for p in found if p and Path(p).is_file()), None)
 
 
+def graphics():
+    """The name of a graphics card fast enough for Blender, or None. Graphics built into the processor do not count."""
+    if sys.platform == "darwin":
+        return "Apple graphics" if platform.machine() == "arm64" else None
+    ask = ["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_VideoController).Name"] if os.name == "nt" else ["lspci"]
+    try:
+        found = subprocess.run(ask, capture_output=True, text=True, errors="replace", timeout=30).stdout.splitlines()
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return next((l.strip() for l in found if re.search(r"NVIDIA|GeForce|Quadro|Radeon (RX|Pro)|Arc(\(TM\))? [AB]\d", l, re.I)), None)
+
+
 def doctor():
-    b, good = blender(), True
+    b, good, card = blender(), True, graphics()
 
     def say(ok, text, fix=""):
         nonlocal good
@@ -56,78 +75,187 @@ def doctor():
         print(("ok    " if ok else "NEED  ") + text + ("" if ok else ". " + fix))
     version = subprocess.run([b, "--version"], capture_output=True, text=True).stdout.split("\n")[0] if b else ""
     num = tuple(int(n) for n in version.split()[1].split(".")[:2]) if len(version.split()) > 1 else (0, 0)
-    say(num >= (4, 2), version or "Blender", "Install Blender 4.2 or newer from blender.org, or set BLENDER to its full path")
+    print("ok    " + (card or "No graphics card. The video is made with code instead of Blender, so Blender is not needed"))
+    if card:
+        say(num >= (4, 2), version or "Blender", "Install Blender 4.2 or newer from blender.org, or set BLENDER to its full path")
     say(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg", "Install it from ffmpeg.org, then open a new terminal")
     say(sys.version_info >= (3, 9), "Python %d.%d" % sys.version_info[:2], "Use Python 3.9 or newer")
     try:
-        import numpy, uharfbuzz  # noqa: F401,E401
+        import numpy, PIL, uharfbuzz  # noqa: F401,E401
         say(True, "Python packages")
     except ImportError:
         say(False, "Python packages", "Run: python gali.py setup")
     return good
 
 
+def read_lyrics(path):
+    """[(second in the song or None, words)]. Knows plain text and .lrc files. A time with no words empties the wall."""
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError):
+        die("cannot read %s. It must be a text file saved as UTF-8" % path)
+    timed, plain = [], []
+    for line in text.splitlines():
+        times = []
+        while (m := TIME.match(line)):
+            times.append(int(m[1] or 0) * 60 + float(m[2]))
+            line = line[m.end():]
+        words = " ".join(line.split())
+        if times:
+            timed += [(t, words) for t in times]
+        elif words and not re.fullmatch(r"\[.*\]", words):                    # [Chorus] and [ar: ...] are not sung
+            plain.append((None, words))
+    if timed and plain:
+        die("some lines have a time and some do not. Add one to: " + plain[0][1])
+    if not any(w for _, w in timed + plain):
+        die("there are no words in %s" % path)
+    return sorted(timed, key=lambda x: x[0]) or plain
+
+
+def spread(lines, s):
+    """Times for lines that have none: evenly spaced, each moved to a strong beat close by. A guess, not the singing."""
+    hits = []
+    if s["song"]:
+        import beat
+        hits = [t for t, k in beat.beats(s["song"], s["song_start"], s["seconds"]) if k >= .35]
+    gap, out = (s["seconds"] - 1.6) / len(lines), []
+    for i, (_, words) in enumerate(lines):
+        t = 1.6 + i * gap
+        near = min(hits, key=lambda h: abs(h - t), default=t)
+        out.append((s["song_start"] + (near if abs(near - t) <= gap * .3 else t), words))
+    return out
+
+
+def cards(folder, s, source):
+    """What the wall says and when, counted from the start of the video."""
+    kept = folder / "lyrics-timed.txt"
+    lines, start = read_lyrics(source or kept), s["song_start"]
+    if s["seconds"] is None:
+        s["seconds"] = float(min(MAX_SONG, max(4, round(lines[-1][0] - start + 3, 1) if lines[0][0] is not None else 1.6 + 2.5 * len(lines))))
+    if lines[0][0] is None:
+        lines = spread(lines, s)
+        print("the lines have no times, so they are spread out evenly. Move them in %s" % kept)
+    if source:
+        kept.write_text("".join("[%d:%05.2f] %s\n" % (*divmod(round(t, 2), 60), w) for t, w in lines), encoding="utf-8")
+    inside = [(t - start, w) for t, w in lines if 0 <= t - start <= s["seconds"] - 1]
+    if len(inside) < len(lines):
+        print("%d of %d lines fall outside this part of the song and are left out" % (len(lines) - len(inside), len(lines)))
+    import letters
+    out = []
+    for (t, words), (end, _) in zip(inside, inside[1:] + [(s["seconds"] + 9, "")]):
+        if words and end - t < .5:
+            die("this line is on the wall for only %.2f seconds. Join it with the next one: %s" % (end - t, words))
+        if words:
+            out.append({"at": t, "until": end, "letters": letters.build_line(words)})
+    if not out:
+        die("no line falls inside this part of the song. Check --song-start and the times")
+    return out
+
+
 def load(folder, a):
     f = folder / "gali.json"
     s = {**DEFAULTS, **(json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})}
     given = {k: v for k, v in vars(a).items() if k in DEFAULTS and v is not None}
+    if "name" in given or "lyrics" in given:             # changing between a name and lyrics starts the length again
+        if "name" in given and "lyrics" in given:
+            die("use --name or --lyrics, not both")
+        if ("lyrics" in given) or s["lyrics"]:
+            s["seconds"] = None
+        s["lyrics"] = False
     s.update(given)
+    source = Path(a.lyrics).resolve() if a.lyrics else None
+    s["lyrics"] = bool(s["lyrics"])
     s["name"], s["colour"] = " ".join(s["name"].split()), s["colour"].lstrip("#").lower()
-    if not s["name"]:
-        die("say whose name goes on the wall: --name SIMRAN")
-    if len(s["name"]) > MAX_NAME:
-        die("%d characters is too long. The wall holds a name or a short phrase of up to %d. This tool does not make lyric videos." % (len(s["name"]), MAX_NAME))
+    if not s["lyrics"]:
+        s["seconds"] = 6.0 if s["seconds"] is None else s["seconds"]
+        if not s["name"]:
+            die("say what goes on the wall: --name SIMRAN, or --lyrics FILE")
+        if len(s["name"]) > MAX_NAME:
+            die("%d characters is too long for a name, which can have %d. For more words, put them in a text file and use --lyrics" % (len(s["name"]), MAX_NAME))
+    elif a.beat is not None:
+        die("with lyrics, every line has its own time. Change it in %s" % (folder / "lyrics-timed.txt"))
     if len(s["colour"]) != 6 or any(c not in "0123456789abcdef" for c in s["colour"]):
         die("--colour needs six characters, such as ffe2a8")
-    if not 4 <= s["seconds"] <= 10:
-        die("--seconds must be from 4 to 10")
+    longest = MAX_SONG if s["lyrics"] else 10
+    if s["seconds"] is not None and not 4 <= s["seconds"] <= longest:
+        die("--seconds must be from 4 to %d" % longest)
     if s["song"]:
         s["song"] = str(Path(s["song"]).resolve())
         if not Path(s["song"]).is_file():
             die("song not found: " + s["song"])
-        if "beat" not in given and ("song" in given or "song_start" in given):
+        if not s["lyrics"] and "beat" not in given and ("song" in given or "song_start" in given):
             import beat
             s["beat"] = beat.best(beat.beats(s["song"], s["song_start"], s["seconds"]), hi=s["seconds"] - 1.8)
             print("the name appears at %.2f s, on a strong beat" % s["beat"])
-    if not 1.1 <= s["beat"] <= s["seconds"] - 1.5:
+    if not s["lyrics"] and not 1.1 <= s["beat"] <= s["seconds"] - 1.5:
         die("--beat must be from 1.1 to %.1f, so the window can light up first and the name can be read" % (s["seconds"] - 1.5))
     folder.mkdir(parents=True, exist_ok=True)
+    wall = None
+    if s["lyrics"]:
+        try:
+            wall = cards(folder, s, source)
+        except ImportError:
+            die("the Python packages are missing. Run: python gali.py setup")
+        s["beat"] = wall[0]["at"]
     f.write_text(json.dumps(s, indent=2, ensure_ascii=False), encoding="utf-8")
+    if wall:
+        s["cards"] = wall
     return s
+
+
+def by_code(s):
+    """True when the video is made by flat.py, False when Blender makes it."""
+    if "by_code" not in s:
+        s["by_code"] = s["draw"] == "code" or (s["draw"] is None and not (blender() and graphics()))
+        print("made with %s" % ("code, no graphics card needed" if s["by_code"] else "Blender"))
+    return s["by_code"]
+
+
+def keeps_png(s, mode):
+    return mode == "final" and not s["lyrics"] and not by_code(s)
 
 
 def render(folder, s, mode, frames=None):
     """Draws the frames. The same settings carry on where they stopped; new settings start clean."""
-    b = blender() or die("Blender not found. Run: python gali.py doctor")
+    code = by_code(s)
+    b = None if code else blender() or die("Blender not found. Run: python gali.py doctor")
     try:
         import letters
-        look = {**{k: s[k] for k in ("name", "mood", "camera", "colour", "beat", "seconds")}, "letters": letters.build(s["name"])}
+        look = {k: s[k] for k in ("name", "mood", "camera", "colour", "beat", "seconds")}
+        look.update({"cards": s["cards"]} if s["lyrics"] else {"letters": letters.build(s["name"])})
     except ImportError:
-        die("two Python packages are missing. Run: python gali.py setup")
+        die("the Python packages are missing. Run: python gali.py setup")
     text = json.dumps(look)
-    key = hashlib.sha1((text + (HERE / "scene.py").read_text(encoding="utf-8")).encode()).hexdigest()[:8]
+    key = hashlib.sha1((text + "".join((HERE / n).read_text(encoding="utf-8") for n in (["flat.py"] if code else ["scene.py", "stage.py"]))).encode()).hexdigest()[:8]
     work = folder / "work" / ("%s-%s" % (mode, key))
     work.mkdir(parents=True, exist_ok=True)
     (work / "settings.json").write_text(text, encoding="utf-8")
-    total, done, tail, check = len(frames) if frames else round(s["seconds"] * FPS), 0, [], ""
-    p = subprocess.Popen([b, "-b", "--factory-startup", "--python-exit-code", "3", "-P", str(HERE / "scene.py"), "--", str(work / "settings.json"), str(work), mode]
+    total, done, tail, checks = len(frames) if frames else round(s["seconds"] * FPS), 0, [], []
+    left = total - sum(1 for _ in work.glob("[0-9]*.[jp][pn]g"))
+    need, free = left * (3.5 if keeps_png(s, mode) else 1.2 if mode == "final" else .3) / 1024, shutil.disk_usage(work).free / 1024**3
+    if need + .5 > free:
+        die("this needs about %.1f GB of free disk space and there is %.1f GB" % (need + .5, free))
+    p = None if code else subprocess.Popen([b, "-b", "--factory-startup", "--python-exit-code", "3", "-P", str(HERE / "scene.py"), "--", str(work / "settings.json"), str(work), mode]
                          + ([",".join(map(str, frames))] if frames else []), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
     finished = False
-    for line in p.stdout:
+    if code:
+        import flat
+    for line in flat.run(look, work, mode, frames) if code else p.stdout:
         tail = (tail + [line.rstrip()])[-25:]
         if line.startswith("FRAME"):
             done += 1
             if done % 15 == 0:
                 print("  %d frames drawn" % done, flush=True)
         elif line.startswith("CHECK"):
-            check = line.strip()
+            checks.append(line.strip())
         elif line.startswith("SCENE DONE"):
             finished = True
-    if p.wait() or not finished:
+    if not code and (p.wait() or not finished):
         die("Blender stopped early. Its last words:\n" + "\n".join(tail))
-    print(check)
-    if "FAIL" in check:
-        die("the name does not fit the safe part of the picture")
+    bad = [c for c in checks if "FAIL" in c]
+    print("\n".join(bad or checks[:1]) if len(checks) < 2 or bad else "CHECK all %d lines PASS" % len(checks))
+    if bad or not checks:
+        die("the words do not fit the safe part of the picture" + (". If it is line 1, the camera is still moving: use --camera push, or start the song a little earlier" if s["lyrics"] else ""))
     return work, total
 
 
@@ -138,6 +266,17 @@ def ff(*args):
     r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *map(str, args)], capture_output=True, text=True)
     if r.returncode:
         die("FFmpeg failed:\n" + r.stderr[-1500:])
+
+
+def sheet(folder, s):
+    """One picture of every line, to read before making the video."""
+    last = round(s["seconds"] * FPS) - 1
+    picks = [min(last, int((min(c["until"], s["seconds"]) - .25) * FPS)) for c in s["cards"]]
+    work, _ = render(folder, s, "still", picks)
+    (work / "sheet.txt").write_text("".join("file '%04d.jpg'\n" % f for f in picks), encoding="utf-8")
+    out, across = folder / "all-lines.jpg", min(4, len(picks))
+    ff("-f", "concat", "-safe", 0, "-i", work / "sheet.txt", "-vf", GLOW.format(r=16, f="yuvj420p") + ",scale=360:-2,tile=%dx%d" % (across, -(-len(picks) // across)), "-frames:v", 1, "-q:v", 3, out)
+    print("picture of all %d lines: %s" % (len(picks), out))
 
 
 def still(folder, s, at):
@@ -153,7 +292,7 @@ def still(folder, s, at):
 
 def video(folder, s, mode):
     work, total = render(folder, s, mode)
-    ext = "png" if mode == "final" else "jpg"
+    ext = "png" if keeps_png(s, mode) else "jpg"
     missing = [i for i in range(total) if not (work / ("%04d.%s" % (i, ext))).exists()]
     if missing:
         die("%d frames are missing. Run the same command again" % len(missing))
@@ -179,18 +318,20 @@ def main():
     p.add_argument("target", nargs="?")
     p.add_argument("start", nargs="?", type=float, default=0.0)
     p.add_argument("--name")
+    p.add_argument("--lyrics")
     p.add_argument("--mood", choices=("night", "sunset", "rain"))
     p.add_argument("--camera", choices=("push", "cup", "lantern"))
     p.add_argument("--colour", "--color", dest="colour")
     p.add_argument("--beat", type=float)
     p.add_argument("--seconds", type=float)
+    p.add_argument("--draw", choices=("blender", "code"))
     p.add_argument("--song")
     p.add_argument("--song-start", type=float)
     p.add_argument("--at", type=float)
     a = p.parse_args()
     if a.command == "setup":
         import importlib.util
-        need = [m for m in ("numpy", "uharfbuzz") if not importlib.util.find_spec(m)]
+        need = [pip for m, pip in (("numpy", "numpy"), ("PIL", "pillow"), ("uharfbuzz", "uharfbuzz")) if not importlib.util.find_spec(m)]
         if need:
             LIBS.mkdir(parents=True, exist_ok=True)
             subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--no-cache-dir", "--target", str(LIBS), *need], check=True)
@@ -209,7 +350,12 @@ def main():
         return
     folder = Path(a.target).resolve()
     s = load(folder, a)
-    still(folder, s, a.at) if a.command == "still" else video(folder, s, a.command)
+    if a.command != "still":
+        video(folder, s, a.command)
+    elif s["lyrics"] and a.at is None:
+        sheet(folder, s)
+    else:
+        still(folder, s, a.at)
 
 
 if __name__ == "__main__":
