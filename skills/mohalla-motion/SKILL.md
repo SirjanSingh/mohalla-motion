@@ -1,6 +1,6 @@
 ---
 name: mohalla-motion
-description: Makes a short vertical 3D Reel of an Indian gali (lane) at night, sunset or in rain, where a window lights up and a name, or the lyrics of a song line by line, appear on the wall. Rendered on the user's own computer, in Blender or with code when there is no graphics card. Use when someone asks for a name, a shop name, a short wish or song lyrics on a wall in a gali, or types /mohalla-motion.
+description: Makes a short vertical 3D Reel of an Indian gali (lane) at night, sunset or in rain, where a window lights up and a name, or the lyrics of a song line by line, appear on the wall. Rendered on the user's own computer, in Blender or with code when there is no graphics card. Use when someone asks for a name, a shop name, a short wish or song lyrics on a wall in a gali, or types /mohalla-motion or $mohalla-motion.
 ---
 # Mohalla Motion
 
