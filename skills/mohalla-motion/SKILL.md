@@ -1,8 +1,8 @@
 ---
-name: raat-ki-gali
-description: Makes a short vertical 3D Reel of an Indian gali (lane) at night, sunset or in rain, where a window lights up and a name, or the lyrics of a song line by line, appear on the wall. Rendered on the user's own computer, in Blender or with code when there is no graphics card. Use when someone asks for a name, a shop name, a short wish or song lyrics on a wall in a gali, or types /raat-ki-gali.
+name: mohalla-motion
+description: Makes a short vertical 3D Reel of an Indian gali (lane) at night, sunset or in rain, where a window lights up and a name, or the lyrics of a song line by line, appear on the wall. Rendered on the user's own computer, in Blender or with code when there is no graphics card. Use when someone asks for a name, a shop name, a short wish or song lyrics on a wall in a gali, or types /mohalla-motion.
 ---
-# Raat ki gali
+# Mohalla Motion
 
 One scene: a quiet lane, one window lights up, and a name or a song's lyrics appear on the wall. The user says what they want in plain words; you pick the options and run the commands. Speak simply and in their language. Never make them edit a file.
 

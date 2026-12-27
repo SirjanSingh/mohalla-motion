@@ -1,6 +1,6 @@
 """Put a name, or the lyrics of a song, on a wall in a 3D gali.
 
-  python gali.py setup                        once: installs three small Python packages into ~/.raat-ki-gali
+  python gali.py setup                        once: installs three small Python packages into ~/.mohalla-motion
   python gali.py doctor                       checks Blender, FFmpeg and Python
   python gali.py still   FOLDER --name SIMRAN one picture to approve (add --at 2.8 for another second)
   python gali.py preview FOLDER               small, fast video
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HOME = Path(os.environ.get("RAAT_KI_GALI_HOME") or Path.home() / ".raat-ki-gali")
+HOME = Path(os.environ.get("MOHALLA_MOTION_HOME") or Path.home() / ".mohalla-motion")
 LIBS = HOME / ("py%d%d" % sys.version_info[:2])
 sys.path.insert(0, str(LIBS))
 FPS, MAX_NAME, MAX_SONG = 30, 24, 180

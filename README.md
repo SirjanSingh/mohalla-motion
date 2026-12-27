@@ -1,4 +1,4 @@
-# Raat ki Gali
+# Mohalla Motion
 
 **Put a name or a song's lyrics on a wall in a 3D gali. You tell Claude what you want, and it makes the Reel on your own computer.**
 
@@ -20,7 +20,7 @@ You don't need to know Blender. You don't need a camera or AI video credits.
 Open Claude Code and paste this:
 
 ```text
-Install this skill for me and check that it works: https://github.com/SirjanSingh/raat-ki-gali
+Install this skill for me and check that it works: https://github.com/SirjanSingh/mohalla-motion
 Follow the "For Claude" steps in its README. Ask me before installing anything that is missing.
 ```
 
@@ -29,7 +29,7 @@ When it's done, start a new Claude Code session.
 ## Make your first Reel
 
 ```text
-/raat-ki-gali write SIMRAN on the wall
+/mohalla-motion write SIMRAN on the wall
 ```
 
 Claude shows you a picture first. Say yes, and it makes the full video.
@@ -51,7 +51,7 @@ The video has no sound. Add the song inside Instagram when you post.
 ## Put lyrics on the wall
 
 ```text
-/raat-ki-gali put these lyrics on the wall, one line at a time, with song.mp3 from 0:42: (paste the lines)
+/mohalla-motion put these lyrics on the wall, one line at a time, with song.mp3 from 0:42: (paste the lines)
 ```
 
 Claude shows you every line in one picture first. If you know when each line is sung, say it. If not, the lines are spread out evenly and you can move them after. One video can be up to 3 minutes.
@@ -86,21 +86,21 @@ Windows 11 with Blender 5.1 and an RTX 4050 laptop. There, one picture took abou
 | It's too slow | `Make the small preview first` or `Make it with code, not Blender` |
 | The name is hard to read | `Make the letters brighter` |
 | The name comes late | `Show the name 0.2 seconds earlier` |
-| Something else | Paste the error, or [open an issue](https://github.com/SirjanSingh/raat-ki-gali/issues) |
+| Something else | Paste the error, or [open an issue](https://github.com/SirjanSingh/mohalla-motion/issues) |
 
 ## For Claude
 
 If someone asked you to install this:
 
-1. Clone it into the home folder: `git clone https://github.com/SirjanSingh/raat-ki-gali.git`. If the folder is there already, run `git pull` in it.
-2. Copy `skills/raat-ki-gali` to `~/.claude/skills/raat-ki-gali`. If a skill with that name exists and is not this one, stop and ask.
-3. Run `python ~/.claude/skills/raat-ki-gali/scripts/gali.py doctor` (`python3` on Mac and Linux). List anything marked NEED and ask before installing it.
-4. Run the same script with `setup`. It adds up to three small Python packages in `~/.raat-ki-gali`.
+1. Clone it into the home folder: `git clone https://github.com/SirjanSingh/mohalla-motion.git`. If the folder is there already, run `git pull` in it.
+2. Copy `skills/mohalla-motion` to `~/.claude/skills/mohalla-motion`. If a skill with that name exists and is not this one, stop and ask.
+3. Run `python ~/.claude/skills/mohalla-motion/scripts/gali.py doctor` (`python3` on Mac and Linux). List anything marked NEED and ask before installing it.
+4. Run the same script with `setup`. It adds up to three small Python packages in `~/.mohalla-motion`.
 5. Make one picture: `gali.py still my-gali --name PAAJI`. Look at it and show it to the user.
-6. Tell them to start a new session and try `/raat-ki-gali`.
+6. Tell them to start a new session and try `/mohalla-motion`.
 
 ## Made by
 
 [Sirjan Singh](https://github.com/SirjanSingh), [@paaji_trains_ai](https://www.instagram.com/paaji_trains_ai/). Made one? Tag me, I want to see it. If it helped, a star helps other people find it.
 
-The code is [MIT](LICENSE). The font is [Baloo 2](https://fonts.google.com/specimen/Baloo+2), under the [SIL Open Font License](skills/raat-ki-gali/fonts/OFL.txt). Not affiliated with Blender, Instagram or Anthropic.
+The code is [MIT](LICENSE). The font is [Baloo 2](https://fonts.google.com/specimen/Baloo+2), under the [SIL Open Font License](skills/mohalla-motion/fonts/OFL.txt). Not affiliated with Blender, Instagram or Anthropic.
