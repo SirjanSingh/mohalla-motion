@@ -26,6 +26,7 @@ import stage
 from stage import FPS, S, add, ball, box, cone, ease, lamp, mat, rgb, sag, wire  # noqa: F401  a film may use all of these
 
 SHOTS, CUTS = [], S["cuts"]
+VOXEL = S.get("style") == "voxel"                        # everything built from small cubes, see voxel.py
 rnd = random.Random(5)
 
 # top and low: sky colours. sun_at: (how high in degrees, from which side: 0 behind the camera, 90 right, 180 behind the scene)
@@ -110,6 +111,7 @@ def mesh(points, faces, m, smooth=False):
         me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
     me.materials.append(m)
     o = bpy.data.objects.new("part", me)
+    o["flat"] = .3                                       # the voxel style only shades it, and does not rebuild it
     stage.col.objects.link(o)
     return o
 
@@ -137,8 +139,12 @@ def blobs(parts, m, seg=2):
         _BALLS[seg] = [tuple(v.co) for v in bm.verts], [tuple(v.index for v in f.verts) for f in bm.faces]
         bm.free()
     vs, fs = _BALLS[seg]
+    if VOXEL and max(k for *_, k in parts) < max(max(p[i] for p in parts) - min(p[i] for p in parts) for i in (0, 1, 2)) / 28:         # stars, snow and flowers: one cube each
+        return many([(x, y, z - k * .8, k * 1.6, k * 1.6, k * 1.6) for x, y, z, k in parts], m)
     n = len(vs)
-    return mesh([(x + a * k, y + b * k, z + c * k) for x, y, z, k in parts for a, b, c in vs], [tuple(i + j * n for i in f) for j in range(len(parts)) for f in fs], m, True)
+    o = mesh([(x + a * k, y + b * k, z + c * k) for x, y, z, k in parts for a, b, c in vs], [tuple(i + j * n for i in f) for j in range(len(parts)) for f in fs], m, True)
+    del o["flat"]
+    return o
 
 
 def limb(a, b, r1, r2, m):
@@ -165,7 +171,9 @@ def lathe(rings, m, seg=28):
             bm.faces.new(now[::-1])
         last = now
     bm.faces.new(last)
-    return add(bm, m, smooth=True)
+    o = add(bm, m, smooth=True)
+    o["solid"] = 1
+    return o
 
 
 # ---------------------------------------------------------------- people
@@ -182,7 +190,7 @@ class Person:
         s.chest = empty(0, 0, .1, parent=s.hips)
         s.head = empty(0, 0, .56, parent=s.chest)
         sk, tp, bt, hr, ink = mat(skin, .55), mat(top, .75), mat(bottom, .75), mat(hair_c, .5), mat(INK, .25)
-        s._to(s.chest, lathe([(-.235, .176, .138), (-.22, .18, .142), (-.05, .16, .13), (.12, .165, .13), (.3, .175, .125), (.38, .15, .11), (.43, .07, .065), (.5, .058, .058)], tp))
+        s._to(s.chest, lathe([(-.235, .176, .138 + .03 * VOXEL), (-.22, .18, .142 + .03 * VOXEL), (-.05, .16 + .02 * VOXEL, .13 + .03 * VOXEL), (.12, .165, .13), (.3, .175, .125), (.38, .15, .11), (.43, .07, .065), (.5, .058, .058)], tp))
         s._to(s.chest, limb((0, 0, .4), (0, 0, .5), .056, .056, sk))
         s.skirt = ()
         if dress:                                        # one skirt for standing, one for sitting
@@ -202,15 +210,19 @@ class Person:
                   limb((d * .05, -.215, .297), (d * .118, -.2, .3), .0085, .0085, hr), ball(d * .135, -.187, .135, .034, mat("d9705a", .7), (1, .3, .7))]
         f += [ball(0, -.227, .165, .02, sk), wire([(dx * .05, -.212 + .006 * abs(dx), .105 - .02 * (1 - dx * dx)) for dx in (-1, -.6, -.2, .2, .6, 1)], .0075, mat("6e2a26", .5))]
         s.eyes = f[2], f[7]
+        if VOXEL:                                        # the face sits on the cubes, not in them
+            for i, o in enumerate(f):
+                if i not in (0, 1, 6):
+                    o.location.y -= .03
         if hair == "turban":
             for i in range(5):
                 f.append(ball(0, .015, .3 + i * .035, .25 - i * .021, hr, (1, .97, .36)))
                 f[-1].rotation_euler.y = .22 * (-1) ** i
         elif hair == "cap":
-            f += [ball(0, .01, .27, .247, hr, (1, .97, .8)), ball(0, -.2, .295, .15, hr, (1, 1, .14))]
+            f += [ball(0, .01, .27 + .03 * VOXEL, .247, hr, (1 + .12 * VOXEL, .97 + .12 * VOXEL, .8)), ball(0, -.2, .295, .15, hr, (1, 1, .14))]
         elif hair != "none":
-            f += [ball(0, .045, .262, .25, hr, (1.02, .96, .9))]
-            f += [ball(dx, -.12 - .05 * (1 - abs(dx) * 5), .39 - abs(dx) * .3, .095, hr, (1.1, .8, .62)) for dx in (-.13, -.04, .06, .14)]
+            f += [ball(0, .045, .262 + .02 * VOXEL, .25, hr, (1.02 + .1 * VOXEL, .96 + .06 * VOXEL, .9))]
+            f += [ball(dx, -.12 - .05 * (1 - abs(dx) * 5), .39 - abs(dx) * .3 + .03 * VOXEL, .095, hr, (1.1, .8, .62 if not VOXEL else .4)) for dx in (-.13, -.04, .06, .14)]
             if hair in ("long", "plait"):
                 f += [ball(0, .1, .08, .2, hr, (1.05, .62, 1.25))]
             if hair == "long":
@@ -345,6 +357,7 @@ def ground(colour="6a7a4a", wet=False, size=240, z=0):
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=size)
     o = add(bm, m, "ground")
+    o["flat"] = .5
     o.location = (0, size * .8, z)
     return o
 
@@ -719,6 +732,9 @@ def _build():
         s.move = s.fn(s)
         if not callable(s.move):
             raise SystemExit("Shot %d, %s: end it with `return move`" % (s.n + 1, s.fn.__name__))
+        if VOXEL:
+            import voxel
+            voxel.shot(s.col)
         sun = lamp("SUN", 0, 0, 30, k["sun"], k["sun_w"])
         up, side = map(math.radians, k["sun_at"])
         sun.rotation_euler = Vector((-math.sin(side) * math.cos(up), math.cos(side) * math.cos(up), -math.sin(up))).to_track_quat("-Z", "Y").to_euler()

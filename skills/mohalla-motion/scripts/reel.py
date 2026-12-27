@@ -8,6 +8,7 @@
   python reel.py example FOLDER              the example film, ready to look at and learn from
 
 Add --words FILE to any of them: a text file, one line each, with or without times such as [0:42.5]. They may be the song's words or your own.
+Add --style voxel to build everything from small cubes, or --style smooth to go back.
 FOLDER/film.json keeps the settings and FOLDER/film.py is the film. Needs Blender and a graphics card."""
 import argparse
 import json
@@ -56,8 +57,8 @@ def load(folder, a):
         die("there is no film in %s. Start with: python reel.py new %s" % (folder, a.target))
     if fresh and (folder / "film.py").exists():
         die("there is already a film in %s. Use another folder" % folder)
-    s = {"song": None, "song_start": 0.0, "seconds": 15.0, "colour": "fff0c8", "cuts": None, "words": False, **({} if fresh else json.loads(f.read_text(encoding="utf-8")))}
-    given = {k: v for k, v in vars(a).items() if k in ("song", "song_start", "seconds", "colour") and v is not None}
+    s = {"song": None, "song_start": 0.0, "seconds": 15.0, "colour": "fff0c8", "cuts": None, "words": False, "style": "smooth", **({} if fresh else json.loads(f.read_text(encoding="utf-8")))}
+    given = {k: v for k, v in vars(a).items() if k in ("song", "song_start", "seconds", "colour", "style") and v is not None}
     s.update(given)
     s["colour"] = s["colour"].lstrip("#").lower()
     if len(s["colour"]) != 6 or any(c not in "0123456789abcdef" for c in s["colour"]):
@@ -105,6 +106,7 @@ def main():
     p.add_argument("--shots", type=int)
     p.add_argument("--words", "--lyrics", dest="words")
     p.add_argument("--colour", "--color", dest="colour")
+    p.add_argument("--style", choices=("smooth", "voxel"))
     p.add_argument("--at", type=float)
     a = p.parse_args()
     if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):

@@ -1,6 +1,6 @@
 ---
 name: mohalla-motion
-description: Turns a song and an idea into a vertical low-poly 3D cartoon story Reel (Instagram, YouTube Shorts), made in Blender on the user's own computer. Plans the shots, cuts them on the beat, builds the people, places and weather, adds the words, and renders. Also puts a name or full lyrics on a wall in a 3D gali, which works without a graphics card. Use when someone gives a song or an idea and wants a song video, animated story, lyric video, love or friendship Reel or 3D Reel, asks for a name or lyrics on a wall, or types /mohalla-motion or $mohalla-motion.
+description: Turns a song and an idea into a vertical 3D story Reel in low-poly cartoon or voxel (cube) style (Instagram, YouTube Shorts), made in Blender on the user's own computer. Plans the shots, cuts them on the beat, builds the people, places and weather, adds the words, and renders. Also puts a name or full lyrics on a wall in a 3D gali, which works without a graphics card. Use when someone gives a song or an idea and wants a song video, animated story, lyric video, love or friendship Reel or 3D Reel, asks for a name or lyrics on a wall, or types /mohalla-motion or $mohalla-motion.
 ---
 # Mohalla Motion
 
@@ -25,7 +25,7 @@ If it is not clear, ask: "A story video for your song, or a name on the wall?" W
 
 ## Song video
 1. **Check:** `GALI doctor`, then `GALI setup` once. Ask before installing anything.
-2. **Ask, in one message:** the song file, where the good part starts, and any idea they have. No idea? Offer three, one line each. No song file? Carry on without it, the cuts are then evenly spaced. 10 to 20 seconds is best.
+2. **Ask, in one message:** the song file, where the good part starts, and any idea they have. No idea? Offer three, one line each. Also ask which look: smooth cartoon, or voxel, built from small cubes. No song file? Carry on without it, the cuts are then evenly spaced. 10 to 20 seconds is best.
 3. **Story.** Write 4 to 6 shots, one line each, and show them before building:
    - One sentence a stranger could repeat to a friend. Someone wants something, something changes, and the last picture pays it off.
    - The first picture must stop a thumb: something is already happening.
@@ -52,6 +52,9 @@ If it is not clear, ask: "A story video for your song, or a name on the wall?" W
 
 ### Check every picture
 Faces visible and not cut off? Feet on the ground, bodies not inside things? Is it clear who does what? Words readable and not over a face? Background full? Any two shots that look the same? If you had never read the story, would you understand it?
+
+### Voxel style
+Add `--style voxel` to `REEL new` or `REEL sheet`; the film remembers it, and `--style smooth` goes back. `film.py` stays the same. Flat `many()` boxes only get cube shades, so use `box`, `ball`, `cone`, `limb` and `lathe` for things that should show real cubes. Very small round things become one cube.
 
 ### Words in a song video
 Add `--words words.txt` to any `REEL` command: one line each, `[0:42.5] first line`, times counted in the song. They can be the song's lyrics from the user, or short lines of your own that tell the story. No words is fine too. They float in front of the camera with a dark edge. On a very bright picture, pick another `--colour`; `words(x, y, z)` in a shot puts them in the world instead. Start each line just after a cut.

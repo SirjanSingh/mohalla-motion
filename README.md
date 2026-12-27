@@ -4,7 +4,7 @@
 
 <h1 align="center">Mohalla Motion</h1>
 
-<p align="center"><b>Give your AI a song and an idea. Get a low-poly 3D story Reel.</b><br>Claude, Codex or Antigravity plans the shots, builds the 3D world and cuts it on the beat. Blender makes the video on your own computer.</p>
+<p align="center"><b>Give your AI a song and an idea. Get a 3D story Reel, in low-poly or voxel style.</b><br>Claude, Codex or Antigravity plans the shots, builds the 3D world and cuts it on the beat. Blender makes the video on your own computer.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb52e" alt="MIT license"></a>
@@ -34,6 +34,7 @@
 ## What you get
 
 - **Your song becomes a story.** Several shots, with people, places and weather, not one still scene.
+- **Two looks:** smooth low-poly cartoon, or voxel, where everything is built from small cubes.
 - **It cuts on the beat.** It finds the strong beats in your song and changes the picture there.
 - **The 3D parts are ready.** People who walk, wave, sit and hold things. Trains, autos, boats, houses, cities, trees, rain, snow, the moon and more.
 - **Words in English and Hindi**, with a dark edge so they stand out, inside the area Instagram keeps free.
@@ -144,11 +145,18 @@ Kahin atak gaye? Error copy karke usi chat mein paste karo aur likho: `Ye error 
 
 ![Five shots: two boys with a cricket bat, one leaves by train with a suitcase, he throws a red ball alone in the city, they meet again, and they play one more over](docs/made-by-codex.webp)
 
+### Voxel style
+
+Say `Make it in voxel style` and the same film is built from small cubes: people, trains, trees, even the moon. The words stay smooth, so they are easy to read.
+
+![Five pictures in voxel style: a boy with an umbrella made of cubes, a couple with flowers, the couple in front of a cube moon, two boys playing cricket, and the friends meeting again](docs/voxel.webp)
+
 ### Things to ask for
 
 | You want | Say |
 |---|---|
 | Ideas | `Give me three story ideas for this song` |
+| Another look | `Make it in voxel style` |
 | Another story | `Two old friends meet after ten years at a chai stall` |
 | Another place | `Make shot 2 in snow, in the mountains` |
 | Other people | `Give him an orange turban and a white kurta` |
@@ -167,7 +175,7 @@ Kahin atak gaye? Error copy karke usi chat mein paste karo aur likho: `Ye error 
 
 Something missing? Ask for it. The AI builds new things from simple shapes.
 
-**The style is low-poly 3D cartoon:** simple, rounded shapes and toy-like people, not real faces. A good story matters more than detail, so spend your time on the idea.
+**The people are simple and toy-like in both styles, not real faces.** A good story matters more than detail, so spend your time on the idea.
 
 ## Name or lyrics on a wall
 
@@ -238,6 +246,7 @@ skills/mohalla-motion/
   scripts/
     reel.py         song videos: the command you run
     movie.py        people, places, weather, shots and camera
+    voxel.py        turns everything into small cubes for the voxel style
     gali.py         names and lyrics on a wall: the command you run
     scene.py        the lane, its lights and camera moves
     stage.py        3D shapes, words and export for Blender
@@ -259,6 +268,7 @@ python gali.py setup                          # once
 python reel.py example train                  # the example film, to try it out
 python reel.py new my-reel --song song.mp3 --song-start 42 --seconds 15 --shots 5
 python reel.py sheet my-reel                  # three pictures of every shot
+python reel.py sheet my-reel --style voxel    # the same film in cubes
 python reel.py preview my-reel                # small, quick video
 python reel.py final my-reel                  # the full Reel
 

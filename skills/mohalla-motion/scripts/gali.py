@@ -233,14 +233,14 @@ def render(folder, s, mode, frames=None):
     try:
         import letters
         if film:
-            look = {k: s[k] for k in ("colour", "beat", "seconds", "cuts", "cards")}
+            look = {k: s[k] for k in ("colour", "beat", "seconds", "cuts", "cards", "style")}
         else:
             look = {k: s[k] for k in ("name", "mood", "camera", "colour", "beat", "seconds")}
             look.update({"cards": s["cards"]} if s["lyrics"] else {"letters": letters.build(s["name"])})
     except ImportError:
         die("the Python packages are missing. Run: python gali.py setup")
     text = json.dumps(look)
-    key = hashlib.sha1((text + "".join((HERE / n).read_text(encoding="utf-8") for n in ([film, "movie.py", "stage.py"] if film else ["flat.py"] if code else ["scene.py", "stage.py"]))).encode()).hexdigest()[:8]
+    key = hashlib.sha1((text + "".join((HERE / n).read_text(encoding="utf-8") for n in ([film, "movie.py", "stage.py", "voxel.py"] if film else ["flat.py"] if code else ["scene.py", "stage.py"]))).encode()).hexdigest()[:8]
     work = folder / "work" / ("%s-%s" % (mode, key))
     work.mkdir(parents=True, exist_ok=True)
     (work / "settings.json").write_text(text, encoding="utf-8")
