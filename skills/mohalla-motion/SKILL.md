@@ -1,6 +1,6 @@
 ---
 name: mohalla-motion
-description: Turns a song and an idea into a vertical 3D story Reel (Instagram, YouTube Shorts), made in Blender on the user's own computer. Plans the shots, cuts them on the beat, builds the people, places and weather, adds the words, and renders. Also puts a name or full lyrics on a wall in a 3D gali, which works without a graphics card. Use when someone gives a song or an idea and wants a song video, animated story, lyric video, love or friendship Reel or 3D Reel, asks for a name or lyrics on a wall, or types /mohalla-motion or $mohalla-motion.
+description: Turns a song and an idea into a vertical low-poly 3D cartoon story Reel (Instagram, YouTube Shorts), made in Blender on the user's own computer. Plans the shots, cuts them on the beat, builds the people, places and weather, adds the words, and renders. Also puts a name or full lyrics on a wall in a 3D gali, which works without a graphics card. Use when someone gives a song or an idea and wants a song video, animated story, lyric video, love or friendship Reel or 3D Reel, asks for a name or lyrics on a wall, or types /mohalla-motion or $mohalla-motion.
 ---
 # Mohalla Motion
 

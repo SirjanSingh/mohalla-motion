@@ -4,7 +4,7 @@
 
 <h1 align="center">Mohalla Motion</h1>
 
-<p align="center"><b>Give your AI a song and an idea. Get a 3D story Reel.</b><br>Claude, Codex or Antigravity plans the shots, builds the 3D world and cuts it on the beat. Blender makes the video on your own computer.</p>
+<p align="center"><b>Give your AI a song and an idea. Get a low-poly 3D story Reel.</b><br>Claude, Codex or Antigravity plans the shots, builds the 3D world and cuts it on the beat. Blender makes the video on your own computer.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb52e" alt="MIT license"></a>
@@ -167,7 +167,7 @@ Kahin atak gaye? Error copy karke usi chat mein paste karo aur likho: `Ye error 
 
 Something missing? Ask for it. The AI builds new things from simple shapes.
 
-**It makes simple cartoon people, not real faces.** A good story matters more than detail, so spend your time on the idea.
+**The style is low-poly 3D cartoon:** simple, rounded shapes and toy-like people, not real faces. A good story matters more than detail, so spend your time on the idea.
 
 ## Name or lyrics on a wall
 
