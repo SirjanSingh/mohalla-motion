@@ -62,7 +62,15 @@ def graphics():
     try:
         found = subprocess.run(ask, capture_output=True, text=True, errors="replace", timeout=30).stdout.splitlines()
     except (OSError, subprocess.TimeoutExpired):
-        return None
+        found = []
+    if os.name == "nt" and not any(l.strip() for l in found):                # some AI apps may not ask Windows that way, so read its list of drivers
+        import winreg
+        for i in range(8):
+            try:
+                with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\%04d" % i) as k:
+                    found.append(winreg.QueryValueEx(k, "DriverDesc")[0])
+            except OSError:
+                pass
     return next((l.strip() for l in found if re.search(r"NVIDIA|GeForce|Quadro|Radeon (RX|Pro)|Arc(\(TM\))? [AB]\d", l, re.I)), None)
 
 
@@ -75,7 +83,7 @@ def doctor():
         print(("ok    " if ok else "NEED  ") + text + ("" if ok else ". " + fix))
     version = subprocess.run([b, "--version"], capture_output=True, text=True).stdout.split("\n")[0] if b else ""
     num = tuple(int(n) for n in version.split()[1].split(".")[:2]) if len(version.split()) > 1 else (0, 0)
-    print("ok    " + (card or "No graphics card. The video is made with code instead of Blender, so Blender is not needed"))
+    print("ok    " + (card or "No graphics card. Names and lyrics are made with code, so they need no Blender. A song video with a story does need Blender and a graphics card"))
     if card:
         say(num >= (4, 2), version or "Blender", "Install Blender 4.2 or newer from blender.org, or set BLENDER to its full path")
     say(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg", "Install it from ffmpeg.org, then open a new terminal")
@@ -83,6 +91,8 @@ def doctor():
     try:
         import numpy, PIL, uharfbuzz  # noqa: F401,E401
         say(True, "Python packages")
+    except PermissionError:
+        say(False, "Python packages", "They are there, but this app may not read %s. Allow that folder" % LIBS)
     except ImportError:
         say(False, "Python packages", "Run: python gali.py setup")
     return good
@@ -217,16 +227,20 @@ def keeps_png(s, mode):
 
 def render(folder, s, mode, frames=None):
     """Draws the frames. The same settings carry on where they stopped; new settings start clean."""
-    code = by_code(s)
+    film = s.get("film")                                 # a song video from reel.py: its own scene file, always Blender
+    code = False if film else by_code(s)
     b = None if code else blender() or die("Blender not found. Run: python gali.py doctor")
     try:
         import letters
-        look = {k: s[k] for k in ("name", "mood", "camera", "colour", "beat", "seconds")}
-        look.update({"cards": s["cards"]} if s["lyrics"] else {"letters": letters.build(s["name"])})
+        if film:
+            look = {k: s[k] for k in ("colour", "beat", "seconds", "cuts", "cards")}
+        else:
+            look = {k: s[k] for k in ("name", "mood", "camera", "colour", "beat", "seconds")}
+            look.update({"cards": s["cards"]} if s["lyrics"] else {"letters": letters.build(s["name"])})
     except ImportError:
         die("the Python packages are missing. Run: python gali.py setup")
     text = json.dumps(look)
-    key = hashlib.sha1((text + "".join((HERE / n).read_text(encoding="utf-8") for n in (["flat.py"] if code else ["scene.py", "stage.py"]))).encode()).hexdigest()[:8]
+    key = hashlib.sha1((text + "".join((HERE / n).read_text(encoding="utf-8") for n in ([film, "movie.py", "stage.py"] if film else ["flat.py"] if code else ["scene.py", "stage.py"]))).encode()).hexdigest()[:8]
     work = folder / "work" / ("%s-%s" % (mode, key))
     work.mkdir(parents=True, exist_ok=True)
     (work / "settings.json").write_text(text, encoding="utf-8")
@@ -235,7 +249,8 @@ def render(folder, s, mode, frames=None):
     need, free = left * (3.5 if keeps_png(s, mode) else 1.2 if mode == "final" else .3) / 1024, shutil.disk_usage(work).free / 1024**3
     if need + .5 > free:
         die("this needs about %.1f GB of free disk space and there is %.1f GB" % (need + .5, free))
-    p = None if code else subprocess.Popen([b, "-b", "--factory-startup", "--python-exit-code", "3", "-P", str(HERE / "scene.py"), "--", str(work / "settings.json"), str(work), mode]
+    start = ["--python-expr", "import sys, runpy; sys.path.insert(0, %r); runpy.run_path(%r); import movie; movie.play()" % (str(HERE), str(film))] if film else ["-P", str(HERE / "scene.py")]
+    p = None if code else subprocess.Popen([b, "-b", "--factory-startup", "--python-exit-code", "3", *start, "--", str(work / "settings.json"), str(work), mode]
                          + ([",".join(map(str, frames))] if frames else []), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
     finished = False
     if code:
@@ -252,10 +267,12 @@ def render(folder, s, mode, frames=None):
             finished = True
     if not code and (p.wait() or not finished):
         die("Blender stopped early. Its last words:\n" + "\n".join(tail))
+    if film and not s["cards"]:
+        return work, total
     bad = [c for c in checks if "FAIL" in c]
     print("\n".join(bad or checks[:1]) if len(checks) < 2 or bad else "CHECK all %d lines PASS" % len(checks))
     if bad or not checks:
-        die("the words do not fit the safe part of the picture" + (". If it is line 1, the camera is still moving: use --camera push, or start the song a little earlier" if s["lyrics"] else ""))
+        die("the words do not fit the safe part of the picture" + (". Move words(...) in that shot, or take it out so they float in front of the camera" if film else ". If it is line 1, the camera is still moving: use --camera push, or start the song a little earlier" if s["lyrics"] else ""))
     return work, total
 
 
@@ -296,7 +313,7 @@ def video(folder, s, mode):
     missing = [i for i in range(total) if not (work / ("%04d.%s" % (i, ext))).exists()]
     if missing:
         die("%d frames are missing. Run the same command again" % len(missing))
-    out = folder / ("gali-%s.mp4" % mode)
+    out = folder / ("%s-%s.mp4" % ("reel" if s.get("film") else "gali", mode))
     ff("-framerate", FPS, "-i", work / ("%04d." + ext), "-vf", GLOW.format(r=26 if mode == "final" else 10, f="yuv420p"), "-frames:v", total, "-an",
        "-c:v", "libx264", "-crf", 16 if mode == "final" else 21, "-preset", "medium", "-movflags", "+faststart", out)
     info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,r_frame_rate,nb_frames", "-of", "json", str(out)], capture_output=True, text=True, check=True).stdout)["streams"]

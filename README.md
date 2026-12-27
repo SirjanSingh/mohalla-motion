@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/banner.webp" width="100%" alt="Three walls in a 3D lane. The names PAAJI, MOHALLA MOTION and ROHAN & TARA are on them in big letters">
+  <img src="docs/banner.webp" width="100%" alt="Five pictures from one song video: a boy with flowers waits in the rain, a train comes, he meets a girl, the train flies over a city, and they sit in front of the moon">
 </p>
 
 <h1 align="center">Mohalla Motion</h1>
 
-<p align="center"><b>Put a name or a song's lyrics on a wall in a 3D gali.</b><br>Say what you want in plain words. Your AI app makes the Reel on your own computer.</p>
+<p align="center"><b>Give your AI a song and an idea. Get a 3D story Reel.</b><br>Claude, Codex or Antigravity plans the shots, builds the 3D world and cuts it on the beat. Blender makes the video on your own computer.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb52e" alt="MIT license"></a>
@@ -17,7 +17,8 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#hinglish-mein"><b>Hinglish mein padho</b></a> ·
-  <a href="#gallery">Gallery</a> ·
+  <a href="#song-videos">Song videos</a> ·
+  <a href="#name-or-lyrics-on-a-wall">Name on a wall</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#help">Help</a> ·
@@ -25,18 +26,27 @@
 </p>
 
 <p align="center">
-  <img src="docs/hero.webp" width="300" alt="The camera moves down a dark lane at night. A window lights up, then a name appears on the wall">
+  <img src="docs/hero.webp" width="300" alt="A boy waits in the rain with flowers, the last train arrives, he meets a girl, and the train flies them to the moon">
 </p>
+
+<p align="center"><i>The Last Train. Every person, train and city in it is made with code. <a href="skills/mohalla-motion/examples/last_train.py">See the whole film file</a>.</i></p>
 
 ## What you get
 
+- **Your song becomes a story.** Several shots, with people, places and weather, not one still scene.
+- **It cuts on the beat.** It finds the strong beats in your song and changes the picture there.
+- **The 3D parts are ready.** People who walk, wave, sit and hold things. Trains, autos, boats, houses, cities, trees, rain, snow, the moon and more.
+- **Words in English and Hindi**, always readable, inside the area Instagram keeps free.
+- **You see pictures first.** Say what to change in plain words. No editing and no coding.
 - **Works with Claude Code, Codex and Antigravity.** You only need one of them.
-- **No editing and no coding.** You type a message and check a picture.
-- **Names and full lyrics**, in English and Hindi, up to 3 minutes.
-- **Three moods and three camera moves**, and any letter colour.
-- **Lands on the beat.** Give it your song and it finds a strong beat.
-- **No graphics card? Still works.** It draws with code instead of Blender.
 - **Runs on your computer.** No AI video credits, no watermark.
+
+| | Song video | Name or lyrics on a wall |
+|---|---|---|
+| What you give | A song and an idea | A name, or the lyrics |
+| What you get | 3 to 6 shots that tell a story | One 3D gali where the words appear |
+| Graphics card | **Needed**, with Blender | Not needed |
+| Length | Best at 10 to 20 seconds, up to 60 | 6 seconds, or up to 3 minutes for lyrics |
 
 ## Quick start
 
@@ -59,10 +69,13 @@ It checks what your computer is missing and asks before it installs anything.
 **Step 3. Close the app, open it again, and type:**
 
 ```text
-Use the mohalla-motion skill. Write SIMRAN on the wall.
+Use the mohalla-motion skill. Make a song video with song.mp3, starting at 0:42.
+My idea: a boy waits for a girl at a railway station in the rain.
 ```
 
-Use your own name in place of SIMRAN. You see a picture first. Say yes, and it makes the full video and tells you where it is saved.
+Use your own song and idea. No idea? Say `give me three ideas`. It shows you the story, then pictures of every shot. Say yes, and it makes the full video and tells you where it is saved.
+
+**No graphics card?** Type this instead: `Use the mohalla-motion skill. Write SIMRAN on the wall.`
 
 **Step 4.** Post it on Instagram and add the song there. The video has no sound.
 
@@ -73,9 +86,9 @@ Use your own name in place of SIMRAN. You see a picture first. Say yes, and it m
 
 | App | You can also type |
 |---|---|
-| Claude Code | `/mohalla-motion write SIMRAN on the wall` |
-| Codex | `$mohalla-motion write SIMRAN on the wall` |
-| Antigravity | `Use the mohalla-motion skill. Write SIMRAN on the wall.` |
+| Claude Code | `/mohalla-motion make a song video with song.mp3` |
+| Codex | `$mohalla-motion make a song video with song.mp3` |
+| Antigravity | `Use the mohalla-motion skill. Make a song video with song.mp3.` |
 
 </details>
 
@@ -85,7 +98,7 @@ Use your own name in place of SIMRAN. You see a picture first. Say yes, and it m
 Your AI app sets these up with you. All are free.
 
 - [Python 3.9 or newer](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html)
-- [Blender 4.2 or newer](https://www.blender.org/download/), only if you have a graphics card
+- [Blender 4.2 or newer](https://www.blender.org/download/), with a graphics card. Song videos need both
 
 The AI app itself may need a paid plan. Claude Code does.
 
@@ -109,10 +122,13 @@ App khud check karegi ki kya missing hai (jaise Python ya FFmpeg) aur tumse pooc
 **Step 3. App band karke dobara kholo, phir likho:**
 
 ```text
-Use the mohalla-motion skill. Write SIMRAN on the wall.
+Use the mohalla-motion skill. Make a song video with song.mp3, starting at 0:42.
+My idea: ek ladka baarish mein station par ladki ka wait kar raha hai.
 ```
 
-SIMRAN ki jagah apna naam likho. Pehle ek photo dikhegi. Pasand aaye to "yes" bolo, phir poori video banegi. App batayegi ki video kahan save hui.
+Apna gaana aur apna idea likho. Idea nahi hai? Bolo `mujhe teen ideas do`. Pehle story aur photos dikhengi. Kuch badalna ho to bolo. Pasand aaye to "yes" bolo, phir poori video banegi.
+
+**Graphics card nahi hai?** To ye likho: `Use the mohalla-motion skill. Write SIMRAN on the wall.` Ye har laptop par chalta hai.
 
 **Step 4.** Video Instagram par daalo aur gaana wahin add karo.
 
@@ -120,63 +136,109 @@ Kahin atak gaye? Error copy karke usi chat mein paste karo aur likho: `Ye error 
 
 **Video dekh kar seekhna hai?** Tutorials ke liye [YouTube par subscribe karo](https://youtube.com/@astropaajii?sub_confirmation=1).
 
-## Gallery
+## Song videos
 
-Every picture here was made with this tool. The words below each one are what you say.
+![The five shots of The Last Train: someone waits, it comes, they meet, the train takes off, a huge moon](docs/storyboard.webp)
 
-![Six walls: SIMRAN at night, chai time in Hindi at sunset, ROHAN & TARA in rain, PAAJI in yellow, namaste in Hindi in rain, and MUMMY KA GHAR](docs/gallery.webp)
+**Another one, made by Codex.** It had only this skill, a test beat and one line: *two childhood friends, one moves away to a big city, and they meet again*. It wrote the story and built the bat, the wickets and the suitcase by itself.
 
-### Pick where the camera starts
+![Five shots: two boys with a cricket bat, one leaves by train with a suitcase, he throws a red ball alone in the city, they meet again, and they play one more over](docs/made-by-codex.webp)
 
-It always ends on the name.
-
-![Three starting views: a table with chai, hanging lanterns, and the lane](docs/cameras.webp)
-
-### Change one thing
+### Things to ask for
 
 | You want | Say |
 |---|---|
+| Ideas | `Give me three story ideas for this song` |
+| Another story | `Two old friends meet after ten years at a chai stall` |
+| Another place | `Make shot 2 in snow, in the mountains` |
+| Other people | `Give him an orange turban and a white kurta` |
+| Words | `Put these lines on the screen: (paste the lines)` |
+| Faster | `Make 7 shots in place of 5` |
+| A better ending | `End with something big, like the whole city` |
+
+### What is ready to use
+
+| | |
+|---|---|
+| **People** | Hair, turban, cap, dress, scarf, any colours. They walk, run, sit, wave, jump, look, reach and hold things |
+| **Places** | Town house, city, railway track, water, hills, snowy mountains, meadow, trees, street lamps, benches |
+| **Things** | Train, auto rickshaw, boat, umbrella, flowers, balloon, kite, heart, string lights |
+| **Sky and weather** | Day, dawn, sunset, night, rain, snow, moon, stars, clouds, petals, falling leaves, sparks |
+
+Something missing? Ask for it. The AI builds new things from simple shapes.
+
+**It makes simple cartoon people, not real faces.** A good story matters more than detail, so spend your time on the idea.
+
+## Name or lyrics on a wall
+
+<p align="center"><img src="docs/wall.webp" width="240" alt="The camera moves down a dark lane at night. A window lights up, then a name appears on the wall"></p>
+
+Works on any computer, with or without a graphics card.
+
+![Six walls: SIMRAN at night, chai time in Hindi at sunset, ROHAN & TARA in rain, PAAJI in yellow, namaste in Hindi in rain, and MUMMY KA GHAR](docs/gallery.webp)
+
+| You want | Say |
+|---|---|
+| A name | `Write SIMRAN on the wall` |
+| Hindi | `Write सिमरन instead` |
 | Another mood | `Make it sunset` or `Make it rain` |
 | Another camera move | `Start at the chai, then go to the name` |
-| Hindi | `Write सिमरन instead` |
 | Another colour | `Make the letters pink` |
 | Your song's beat | `Use song.mp3 from 0:42 and show the name on a big beat` |
+| A whole song | `Put these lyrics on the wall, one line at a time, with song.mp3 from 0:42: (paste the lines)` |
 
-## Lyrics on the wall
-
-```text
-Use the mohalla-motion skill. Put these lyrics on the wall, one line at a time, with song.mp3 from 0:42: (paste the lines)
-```
-
-It shows you every line in one picture first. If you know when each line is sung, say it. If not, the lines are spread out evenly and you can move them after. One video can be up to 3 minutes.
+For lyrics, say when each line is sung if you know it. If not, the lines are spread out evenly and you can move them after.
 
 The words belong to whoever wrote the song, so check that you're allowed to post them.
 
 ## How it works
 
-![Four steps: a grey 3D model of the lane, the dark lane, one window lit, and the name on the wall](docs/build.webp)
+![Flow: you give a song and an idea, the AI plans the story, finds the beats, writes the film file, Blender draws check pictures, you say yes or change something, and the full video is made and checked](docs/flow.webp)
 
-![Flow: you say it, your AI app runs the commands, the words and beat are prepared, Blender or code draws one picture, you say yes or change something, the video is made and checked](docs/flow.webp)
+1. **Beats.** `reel.py` listens for strong beats and puts the cuts there.
+2. **Story.** Your AI app writes one short function for each shot in `film.py`, using ready parts from `movie.py`.
+3. **Pictures.** Blender draws the start, middle and end of every shot. The words are checked before anything is drawn.
+4. **Video.** After your yes, every frame is drawn at 1080 x 1920. If it stops, it carries on from the same frame.
 
-### Blender or code?
+One shot looks like this:
 
-| | With Blender | With code |
-|---|---|---|
-| Graphics card | Needed | Not needed |
-| One picture | About 20 seconds | A few seconds |
-| A 6 second Reel | About 10 minutes | About 1 minute |
-| Look | Full 3D light and shadows | A little flatter |
-| Camera | Moves through the lane | Moves less |
+```python
+@shot("rain")
+def he_waits(s):
+    ground("30384a", wet=True)
+    city(y=22)
+    fall("rain")
+    boy = person(0, 1, top="e8b23a")
+    boy.hold(umbrella("e0322f"), "right")
 
-Times are from one Windows 11 laptop with an RTX 4050. Yours will differ. The code version is also tested on Ubuntu 24.04. Blender on Linux, and anything on a Mac, should work but have not been tested yet. If you try one, [tell us how it went](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=problem.yml).
+    def move(t, u):
+        boy.reach("right", 78)
+        boy.look(35 * ease(t / 1.2))
+        return glide(u, (-1.4, -6.2, 1.6), (0, 1, 1.8), (-.3, -3.6, 1.8), (0, 1, 1.9))
+    return move
+```
+
+### How long it takes
+
+| | Song video, 15 seconds | Name, Blender | Name, code |
+|---|---|---|---|
+| Graphics card | Needed | Needed | Not needed |
+| Check picture | About 30 seconds | About 20 seconds | A few seconds |
+| Full video | About 10 to 20 minutes | About 10 minutes | About 1 minute |
+
+Times are from one Windows 11 laptop with an RTX 4050, after the AI has written the film. Yours will differ. The code version is also tested on Ubuntu 24.04. Blender on Linux, and anything on a Mac, should work but have not been tested yet. If you try one, [tell us how it went](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=problem.yml).
 
 ### What's inside
 
 ```text
 skills/mohalla-motion/
   SKILL.md          what your AI app reads
+  examples/
+    last_train.py   a whole film, five shots
   scripts/
-    gali.py         the command you run
+    reel.py         song videos: the command you run
+    movie.py        people, places, weather, shots and camera
+    gali.py         names and lyrics on a wall: the command you run
     scene.py        the lane, its lights and camera moves
     stage.py        3D shapes, words and export for Blender
     flat.py         the version drawn with code
@@ -193,12 +255,21 @@ Your AI app runs these for you. You can also run them yourself.
 ```bash
 cd skills/mohalla-motion/scripts
 python gali.py setup                          # once
+
+python reel.py example train                  # the example film, to try it out
+python reel.py new my-reel --song song.mp3 --song-start 42 --seconds 15 --shots 5
+python reel.py sheet my-reel                  # three pictures of every shot
+python reel.py preview my-reel                # small, quick video
+python reel.py final my-reel                  # the full Reel
+
 python gali.py still my-gali --name SIMRAN    # one picture
 python gali.py preview my-gali                # small, quick video
 python gali.py final my-gali                  # the full Reel
 ```
 
 On Mac and Linux, type `python3`.
+
+`python reel.py --help` lists the song video options. These are for `gali.py`:
 
 | Option | What it does | Values |
 |---|---|---|
@@ -214,11 +285,11 @@ On Mac and Linux, type `python3`.
 
 ## Tips for a better Reel
 
-1. Use one main light. If everything glows, nothing stands out.
-2. Put something close to the camera, like a wire or a cup.
-3. Make one camera move, not three.
-4. Leave the name still long enough to read.
-5. Check one picture before you make the full video.
+1. Have one idea a friend could repeat in one sentence.
+2. Start with something already happening. The first second decides if people stay.
+3. Keep one bright object in every shot, like a red umbrella.
+4. Go from small to big: a face, a street, a city, the moon.
+5. Fix the check pictures first. The full video takes much longer.
 
 ## Help
 
@@ -227,13 +298,15 @@ On Mac and Linux, type `python3`.
 | It doesn't know the skill | Close the app and open it again. Still no? `Check that mohalla-motion is in your skills folder` |
 | Blender is not found | `Find Blender on my computer and connect it` |
 | It's too slow | `Make the small preview first` or `Make it with code, not Blender` |
+| The story is hard to follow | `Look at the pictures without the words. Make each shot clear on its own` |
+| The video is too slow to make | `Make it 10 seconds with 4 shots` |
 | The name is hard to read | `Make the letters brighter` |
 | The name comes late | `Show the name 0.2 seconds earlier` |
 | Something else | Paste the error, or [open an issue](https://github.com/SirjanSingh/mohalla-motion/issues) |
 
 ## Contributing
 
-New moods, camera moves, fonts and fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Made a Reel? [Show it here](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=made-a-reel.yml).
+New props, places, films and fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Made a Reel? [Show it here](https://github.com/SirjanSingh/mohalla-motion/issues/new?template=made-a-reel.yml).
 
 ## For your AI app
 
@@ -250,8 +323,8 @@ If someone asked you to install this:
 
 3. Run `python <that folder>/scripts/gali.py doctor` (`python3` on Mac and Linux). List anything marked NEED and ask before installing it.
 4. Run the same script with `setup`. It adds up to three small Python packages in `~/.mohalla-motion`.
-5. Make one picture: `gali.py still my-gali --name PAAJI`. Look at it and show it to the user.
-6. Tell them to close the app, open it again and type: `Use the mohalla-motion skill. Write SIMRAN on the wall.`
+5. With a graphics card and Blender: `reel.py example train`, then `reel.py sheet train`, and show them `train/all-shots.jpg`. Without: `gali.py still my-gali --name PAAJI`. Look at the picture yourself first.
+6. Tell them to close the app, open it again and type `Use the mohalla-motion skill. Make a song video with song.mp3.`, or `Write SIMRAN on the wall.` if they have no graphics card.
 
 ## Made by
 

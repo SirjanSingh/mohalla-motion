@@ -203,6 +203,12 @@ def letter_material():
 PAINT = []
 
 
+def hide(o, yes):
+    """Only when it changes: every touch of hide_render makes Blender prepare the whole scene again, which is slow."""
+    if o.hide_render != yes:
+        o.hide_render = yes
+
+
 def words(at, size=1.):
     """Builds all the words around one point. They stay hidden until show_words brings them in."""
     m, b = letter_material()
@@ -223,7 +229,7 @@ def show_words(t, glow=1.):
         for o, i in c["objects"]:                        # letters pop in, left to right; the first lands on the beat
             u = (t - c["at"] + .067 - i * step) / .3
             s = left * (0 if u <= 0 else 1 if u >= 1 else 1 + 1.9 * (u - 1) ** 3 + .9 * (u - 1) ** 2)
-            o.hide_render = s <= .02
+            hide(o, s <= .02)
             o.scale = (max(s, .02),) * 3
     return flash
 
@@ -248,7 +254,7 @@ def look(cam, p, q):
 def settings(exposure=.5):
     sc.render.engine = "BLENDER_EEVEE" if bpy.app.version >= (5, 0) else "BLENDER_EEVEE_NEXT"
     e = sc.eevee
-    size, e.taa_render_samples, e.use_raytracing = {"still": (60, 32, True), "preview": (40, 8, False), "final": (100, 32, True), "plate": (160, 64, True)}[MODE]
+    size, e.taa_render_samples, e.use_raytracing = {"still": (60, 32, True), "sheet": (34, 12, False), "preview": (40, 8, False), "final": (100, 32, True), "plate": (160, 64, True)}[MODE]
     e.use_shadows = True
     if MODE == "plate":
         e.shadow_pool_size = "1024"
@@ -263,21 +269,25 @@ def settings(exposure=.5):
     sc.render.image_settings.quality = 97 if MODE == "final" else 92
 
 
-def words_in_frame(frame, cam, c):
+def words_in_frame(frame, cam, c, when=None, label=None):
     """The words must sit inside the part of the picture Instagram's buttons leave free."""
     from bpy_extras.object_utils import world_to_camera_view as see
-    frame(min(S["seconds"] - 1 / FPS, c["until"] - .2))
+    frame(min(S["seconds"] - 1 / FPS, c["until"] - .2) if when is None else when)
     bpy.context.view_layer.update()
     pts = [see(sc, cam, o.matrix_world @ Vector(v)) for o, _ in c["objects"] for v in o.bound_box]
     x0, x1, y0, y1 = min(p.x for p in pts), max(p.x for p in pts), 1 - max(p.y for p in pts), 1 - min(p.y for p in pts)
     ok = x0 > .06 and x1 < .94 and y0 > .12 and y1 < .75 and min(p.z for p in pts) > 0
-    print("CHECK %s %s: %.0f%% to %.0f%% across, %.0f%% to %.0f%% down" % ("line %d" % (CARDS.index(c) + 1) if S.get("cards") else "name", "PASS" if ok else "FAIL", x0 * 100, x1 * 100, y0 * 100, y1 * 100), flush=True)
+    print("CHECK %s %s: %.0f%% to %.0f%% across, %.0f%% to %.0f%% down" % (label or ("line %d" % (CARDS.index(c) + 1) if S.get("cards") else "name"), "PASS" if ok else "FAIL", x0 * 100, x1 * 100, y0 * 100, y1 * 100), flush=True)
+    return ok
 
 
-def run(frame, cam):
+def run(frame, cam, checks=None):
     """Checks the words, then draws every frame that is not there yet."""
-    for c in CARDS:
-        words_in_frame(frame, cam, c)
+    if checks:
+        checks()
+    else:
+        for c in CARDS:
+            words_in_frame(frame, cam, c)
     ext = "png" if S.get("png") and MODE == "final" else "jpg"
     for f in [int(x) for x in PICK[0].split(",")] if PICK else range(FRAMES):
         path = os.path.join(OUT, "%04d.%s" % (f, ext))

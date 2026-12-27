@@ -4,7 +4,9 @@ Thanks for helping. Small changes are the easiest to add.
 
 ## Good first ideas
 
-- A new mood, in `MOODS` in `scripts/scene.py`
+- A new prop for song videos, in `scripts/movie.py`: a bicycle, a temple, a cricket bat
+- A short film of your own, in `examples/`
+- A new mood for the lane, in `MOODS` in `scripts/scene.py`
 - A new camera move, in `CAMERAS` in `scripts/scene.py`
 - Clearer steps in the README, in any language
 - A test on a computer we haven't tried
@@ -20,7 +22,9 @@ python gali.py still test --name SIMRAN --draw code
 python gali.py still test --name SIMRAN --draw blender
 ```
 
-Open both pictures. The name must be easy to read, and both commands must print `PASS`.
+For a song video part, also draw the example: `python reel.py example test-film`, then `python reel.py sheet test-film`.
+
+Open the pictures. The name must be easy to read, and every command must print `PASS`.
 
 ## Send it
 
