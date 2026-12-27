@@ -66,6 +66,10 @@ The video has no sound. Add the song inside Instagram when you post.
 4. Leave the name still long enough to read.
 5. Check one picture before you make the full video.
 
+## Tested on
+
+Windows 11 with Blender 5.1 and an RTX 4050 laptop. There, one picture took about 20 seconds and the full 6 second video about 10 minutes. Mac and Linux should work but have not been tried yet. A computer without a graphics card will be much slower.
+
 ## If something goes wrong
 
 | Problem | Say to Claude |
