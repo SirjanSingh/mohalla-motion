@@ -36,7 +36,7 @@
 - **Your song becomes a story.** Several shots, with people, places and weather, not one still scene.
 - **It cuts on the beat.** It finds the strong beats in your song and changes the picture there.
 - **The 3D parts are ready.** People who walk, wave, sit and hold things. Trains, autos, boats, houses, cities, trees, rain, snow, the moon and more.
-- **Words in English and Hindi**, always readable, inside the area Instagram keeps free.
+- **Words in English and Hindi**, with a dark edge so they stand out, inside the area Instagram keeps free.
 - **You see pictures first.** Say what to change in plain words. No editing and no coding.
 - **Works with Claude Code, Codex and Antigravity.** You only need one of them.
 - **Runs on your computer.** No AI video credits, no watermark.

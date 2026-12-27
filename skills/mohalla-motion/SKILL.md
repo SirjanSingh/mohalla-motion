@@ -54,7 +54,7 @@ If it is not clear, ask: "A story video for your song, or a name on the wall?" W
 Faces visible and not cut off? Feet on the ground, bodies not inside things? Is it clear who does what? Words readable and not over a face? Background full? Any two shots that look the same? If you had never read the story, would you understand it?
 
 ### Words in a song video
-Add `--words words.txt` to any `REEL` command: one line each, `[0:42.5] first line`, times counted in the song. They can be the song's lyrics from the user, or short lines of your own that tell the story. No words is fine too. They float in front of the camera, always readable; `words(x, y, z)` in a shot puts them in the world instead. Start each line just after a cut.
+Add `--words words.txt` to any `REEL` command: one line each, `[0:42.5] first line`, times counted in the song. They can be the song's lyrics from the user, or short lines of your own that tell the story. No words is fine too. They float in front of the camera with a dark edge. On a very bright picture, pick another `--colour`; `words(x, y, z)` in a shot puts them in the world instead. Start each line just after a cut.
 
 ## Name or lyrics on the wall
 One quiet lane, one window lights up, and the words appear. A name or short phrase has up to 24 characters. Anything longer goes in as lyrics.
