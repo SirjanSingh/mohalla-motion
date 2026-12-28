@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make a 3D Reel in your browser | Paaji Trains AI</title>
+<meta name="description" content="Pick a story, write your words, add a song and save the video. Free. Nothing to install and no sign up.">
+<meta property="og:title" content="Make a 3D Reel in your browser">
+<meta property="og:description" content="Pick a story, write your words, add a song and save the video. Free, nothing to install.">
+<meta property="og:image" content="https://paaji-trains-ai.vercel.app/make/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120b26">
+<script>if (!/(\/|\.html)$/.test(location.pathname)) document.write('<base href="' + location.pathname + '/">');</script>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="home" href="https://paaji-trains-ai.vercel.app"><img src="icon.svg" width="34" height="34" alt="">Paaji Trains AI</a>
+  <a class="code" href="https://github.com/SirjanSingh/mohalla-motion" target="_blank" rel="noopener">Open source</a>
+</header>
+<p id="inapp" class="note" hidden><strong>Open this page in Chrome or Safari to save your video.</strong> Tap the three dots at the top, then “Open in browser”.</p>
+<main>
+  <section class="screen" aria-label="Your Reel">
+    <div class="frame">
+      <canvas id="view" width="540" height="960" role="img" aria-label="Preview of your Reel"></canvas>
+      <video id="done" playsinline controls loop hidden></video>
+      <p id="wait">Building your film…</p>
+    </div>
+    <div class="play" id="controls"><button id="play" type="button">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Move through the Reel"></div>
+    <section id="after" hidden tabindex="-1" aria-labelledby="ready">
+      <h2 id="ready">Your Reel is ready</h2>
+      <p id="sound"></p>
+      <div class="save"><button type="button" id="share" hidden>Save or share</button><a id="save" download="my-reel.mp4">Download video</a></div>
+      <p>Posting on Instagram? Add the song there too, so more people can find your Reel. Tag <a href="https://www.instagram.com/paaji_trains_ai/" target="_blank" rel="noopener">@paaji_trains_ai</a>, I want to see it.</p>
+      <p>Want a completely new story? <a href="https://github.com/SirjanSingh/mohalla-motion#readme" target="_blank" rel="noopener">Use the free tool with your AI app</a>. If you liked this, a star there helps.</p>
+      <button type="button" id="again">Change something</button>
+    </section>
+  </section>
+  <form id="form">
+    <h1>Make your own 3D Reel</h1>
+    <p class="lead">Pick a story, change the words, save the video. It’s free and nothing gets uploaded.</p>
+    <fieldset><legend>Story</legend><div class="chips" id="stories"></div></fieldset>
+    <fieldset><legend>Words</legend><p class="hint">One line for each scene, in any language. Leave a line empty for no words.</p><div id="words"></div></fieldset>
+    <fieldset>
+      <legend>Song <small>(optional)</small></legend>
+      <p class="hint">The scenes change on your song’s beat. The song stays on your device.</p>
+      <label class="file" id="songbox"><input id="song" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg"><span id="songname">Choose a song</span></label>
+      <div id="songmore" hidden>
+        <label class="line">Start at <output id="startout">0:00</output><input id="start" type="range" min="0" max="100" step="0.5" value="0"></label>
+        <label class="tick"><input id="keep" type="checkbox" checked> Put the song in the video</label>
+      </div>
+    </fieldset>
+    <details>
+      <summary>Change people, colours and weather</summary>
+      <fieldset><legend>First person</legend><div class="chips" data-who="one"></div><div class="tones" data-tone="one"></div></fieldset>
+      <fieldset><legend>Second person</legend><div class="chips" data-who="two"></div><div class="tones" data-tone="two"></div></fieldset>
+      <fieldset><legend>Umbrella</legend><div class="tones" data-tone="umbrella"></div></fieldset>
+      <fieldset><legend>Train</legend><div class="tones" data-tone="train"></div></fieldset>
+      <fieldset><legend>Weather</legend><div class="chips" id="weather"></div></fieldset>
+      <fieldset><legend>Sky</legend><div class="chips" id="sky"></div></fieldset>
+      <fieldset><legend>Length</legend><div class="chips" id="seconds"></div></fieldset>
+    </details>
+    <div class="make">
+      <button id="make" type="submit">Make my Reel</button>
+      <div id="busy" hidden><progress id="bar" max="1" value="0"></progress><p><span id="left">Starting…</span> Keep this page open. <button type="button" id="stop">Cancel</button></p></div>
+      <p id="oops" class="note" role="alert" hidden></p>
+    </div>
+  </form>
+</main>
+<noscript><p class="note">This page needs JavaScript to draw your film.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

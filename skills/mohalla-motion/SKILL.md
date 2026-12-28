@@ -1,29 +1,45 @@
 ---
 name: mohalla-motion
-description: Turns a song and an idea into a vertical 3D story Reel in low-poly cartoon or voxel (cube) style (Instagram, YouTube Shorts), made in Blender on the user's own computer. Plans the shots, cuts them on the beat, builds the people, places and weather, adds the words, and renders. Also puts a name or full lyrics on a wall in a 3D gali, which works without a graphics card. Use when someone gives a song or an idea and wants a song video, animated story, lyric video, love or friendship Reel or 3D Reel, asks for a name or lyrics on a wall, or types /mohalla-motion or $mohalla-motion.
+description: Turns a song and an idea into a vertical 3D story Reel (Instagram, YouTube Shorts) on the user's own computer, in voxel (cube) or low-poly cartoon style. Works without Blender in about a minute, drawn by Chrome or Edge, or with Blender for a richer picture. Plans the shots, cuts them on the beat, builds the people, places and weather, adds the words and saves the MP4. Also puts a name or full lyrics on a wall in a 3D gali. Use when someone gives a song or an idea and wants a song video, animated story, lyric video, love or friendship Reel or 3D Reel, wants one without Blender or a graphics card, asks for a name or lyrics on a wall, or types /mohalla-motion or $mohalla-motion.
 ---
 # Mohalla Motion
 
-Two things it makes. The user says what they want in plain words; you do everything else. Speak simply and in their language. Never make them edit a file.
+Three things it makes. The user says what they want in plain words; you do everything else. Speak simply and in their language. Never make them edit a file.
 
 | They want | Use |
 |---|---|
-| A song video with a story: people, places, several shots | **Song video**, below. Needs Blender and a graphics card |
+| A song video with a story, quickly, or with no Blender | **Without Blender**, below. Start here. Needs only Python and Chrome or Edge |
+| The same with softer light, smooth cartoon people and more props | **Song video with Blender**. Needs Blender and a graphics card, and takes 10 to 20 minutes |
 | A name or lyrics on a wall in a gali | **Name or lyrics on the wall**, further down. Works on any computer |
 
-If it is not clear, ask: "A story video for your song, or a name on the wall?" With no graphics card, say that a story video would be very slow and offer the wall.
+If they did not say, use **Without Blender** and offer Blender at the end. On a phone, or if they only want to change words and colours, send them to https://paaji-trains-ai.vercel.app/make, where nothing is installed.
 
-`REEL` means `python <this skill's folder>/scripts/reel.py` and `GALI` means `python <this skill's folder>/scripts/gali.py` (`python3` on Mac and Linux).
+`WEB` means `python <this skill's folder>/scripts/web.py`, `REEL` means `python <this skill's folder>/scripts/reel.py` and `GALI` means `python <this skill's folder>/scripts/gali.py` (`python3` on Mac and Linux).
 
 ## Rules
 - **Lyrics come from the user**, as text or a file. Never write them from memory and never guess a word: ask.
-- The final video has no sound. The user adds the song inside Instagram.
+- Blender videos have no sound, and the user adds the song inside Instagram. Without Blender the song goes in the video if they gave one. Still tell them to add it in Instagram when they post.
 - Show a picture and get a yes before the full video.
 - Ask before installing anything.
 - Never stop a Blender that is already running. It may be the user's other work.
 - You cannot hear the song. Say so, and ask them to play the SOUND-CHECK file.
 
-## Song video
+## Without Blender
+1. **Ask, in one message:** the song file, where the good part starts, and any idea they have. No idea? Offer three, one line each. No song? Carry on without it.
+2. **Story.** Follow the story rules in step 3 of "Song video with Blender". 4 to 6 shots, 10 to 20 seconds. Show it to them in a few lines.
+3. **Start:** `WEB new my-reel` makes `my-reel/story.js` and `my-reel/reel.json`.
+4. **Settings** in `reel.json`: `words` (one line for each shot, "" for none), `seconds`, `song` (a path, from the film's folder), `song_start` in seconds, `sky` (night, sunset, dawn), `weather` (rain, snow, petals, clear).
+5. **Is their idea two people and a train?** Then only change `reel.json`; `story` can be love, friends or home. **For any other idea, write a new `story.js`:**
+   - Read `web/kit.js` first. Every part has a line that says what it does. Then read `story.js` as the example.
+   - Keep the four exports. `STORIES`: one entry with id, name and words, plus `one` and `two` (how the people look), `heart`, `sky`, `weather`, `train` and `umbrella`, even if you do not use them. `SHOTS`: name and share, and the shares add up to 1. `SKIES`: keep it as it is. `build(S, o)` makes everything once and returns `draw(shot, u, t)`.
+   - Inside `draw`: hide and show each shot's things with `.visible`, move them from `u` and `t` only, then `S.air`, `S.lamp`, `S.fall(1, t)`, `S.look(from, at, fov, t)`, and `S.draw()` last. Nothing may depend on the frame before, so set every value every time.
+   - Missing a prop? Build it from `box`, `ball`, `rod` and `skirt` with `S.cubes`.
+   - Make people act, not float. A small move before a big one, the head turns before the body, feet stay on the ground, and someone reacts. If a shot is boring with the camera still, fix the people, not the camera.
+6. **Look:** `WEB sheet my-reel` draws three pictures of every shot in under a minute. Open `all-shots.jpg` and use "A good shot" and "Check every picture" below. Fix and draw again until it is right. Words take the part from 14% to 33% from the top.
+7. **Show them**, change what they ask, and after their yes: `WEB final my-reel`. It takes about a minute with a graphics card and longer without one. If FFmpeg is installed the file is checked too.
+8. **Hand over** the path of `reel.mp4` and a caption. `WEB open my-reel` gives them a page where they can change words and colours by hand.
+
+## Song video with Blender
 1. **Check:** `GALI doctor`, then `GALI setup` once. Ask before installing anything.
 2. **Ask, in one message:** the song file, where the good part starts, and any idea they have. No idea? Offer three, one line each. Also ask which look: smooth cartoon, or voxel, built from small cubes. No song file? Carry on without it, the cuts are then evenly spaced. 10 to 20 seconds is best.
 3. **Story.** Write 4 to 6 shots, one line each, and show them before building:
