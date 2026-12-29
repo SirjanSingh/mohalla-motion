@@ -16,10 +16,12 @@ Three things it makes. The user says what they want in plain words; you do every
 
 If they did not say, use **Without Blender** and offer Blender at the end. On a phone, or if they only want to change words and colours, send them to https://paaji-trains-ai.vercel.app/make, where nothing is installed. For a story of their own on a phone: https://paaji-trains-ai.vercel.app/guide#phone.
 
+**The video is always made with code that you write and run.** Never answer with prompts for a video app. Inside a chat app, or where Chrome and Edge are missing, use the `song-to-reel` skill and its `code_reel.py`, which needs only Python.
+
 `WEB` means `python <this skill's folder>/scripts/web.py`, `REEL` means `python <this skill's folder>/scripts/reel.py` and `GALI` means `python <this skill's folder>/scripts/gali.py` (`python3` on Mac and Linux).
 
 ## Rules
-- **Lyrics come from the user**, as text or a file. Never write them from memory and never guess a word: ask.
+- **Lyrics come from the user**, as text or a file. When they give them, put every line in the video in full, exactly as spelled. Never write them from memory and never guess a word: ask.
 - Blender videos have no sound, and the user adds the song inside Instagram. Without Blender the song goes in the video if they gave one. Still tell them to add it in Instagram when they post.
 - Show a picture and get a yes before the full video.
 - Ask before installing anything.

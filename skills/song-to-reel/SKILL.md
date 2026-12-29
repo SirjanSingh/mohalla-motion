@@ -1,6 +1,6 @@
 ---
 name: song-to-reel
-description: Direct, animate or refine a cinematic lyric Reel, YouTube Short or other short music video from a chosen song, verse or recording. Use for lyric-driven storytelling, animated environments, lyrics formed from scenery, vocal sync, seamless loops and silent handoff for Instagram. Also use when revising a lyric animation that feels static or disconnected from the words.
+description: Direct, animate or refine a cinematic lyric Reel, YouTube Short or other short music video from a chosen song, verse or recording. Use for lyric-driven storytelling, animated environments, lyrics formed from scenery, vocal sync, seamless loops and silent handoff for Instagram. Also use when someone wants a song video made with code inside a chat, on a phone, or without a graphics card or Blender, and when revising a lyric animation that feels static or disconnected from the words.
 ---
 
 # Song to Reel
@@ -9,7 +9,19 @@ Make a tiny film that the viewer can follow on mute. Let the singer determine wh
 
 Start with the creator's audience, target platform, visual style, chosen passage and requested deliverable. Use what they already told you. If unspecified, propose a 9:16 vertical 1080 × 1920, 30 fps looping MP4 with the complete selected lyrics staged in the world. Default to a silent master for adding a licensed track in the destination app. Follow explicit format and audio requests using authorized media. Match the language and writing system of the supplied text. Preserve the creator's existing tools and source files.
 
-For a first run without a song or personal assets, use the [original silent tutorial](references/tutorial.md). Explain which parts require local rendering tools. On a phone or in a plain chat, use the [phone guide](https://github.com/SirjanSingh/mohalla-motion/blob/main/docs/phone.md), which plans the film and writes prompts for a video app. If only planning tools are available, deliver the storyboard and a reproducible build plan and identify what remains unrendered.
+For a first run without a song or personal assets, use the [original silent tutorial](references/tutorial.md).
+
+## Make it with code
+
+**The video is always made with code that you write and run.** Do not hand over prompts for a video app instead.
+
+- **In a chat, on a phone, or with no graphics card:** follow [making it in the chat](references/chat.md). Its tool, `scripts/code_reel.py`, needs only Python, NumPy, Pillow and FFmpeg. It draws people, places, weather and real 3D letters from small cubes, and saves the MP4. Its steps replace the longer process below.
+- **On a computer with Chrome or Edge:** the `mohalla-motion` skill's `web.py` is quicker and looks richer. If it isn't there, use `code_reel.py`.
+- **With Blender:** only when the user asks for it.
+
+**The user's lyrics go in the video in full.** They supplied the text for this, so stage every line of it, exactly as spelled. Read it from their file instead of repeating it in the chat. Never add lines from memory. `code_reel.py` stops if a supplied line is missing from the picture.
+
+If you have no way to run code, say so plainly, deliver the storyboard and a reproducible build plan, and identify what remains unrendered.
 
 ## Establish the cut
 

@@ -37,27 +37,29 @@ That's all. No account, no app and no coding.
 
 ## Way 2: your own story, on your phone
 
-No laptop, and no paid Claude or Codex. Copy one prompt into Gemini or any AI chat. It asks for your song, plans the story and writes a prompt for every clip. Then a video app makes the clips, and you join them in Instagram.
+No laptop, no graphics card and no paid plan. Upload one file in the free Claude app and say **make this video using code here in chat**. Claude writes the code, runs it and gives you the video, with your full lyrics in it.
 
-**[Open the phone steps and copy the prompt](docs/phone.md)**
+**[Open the phone steps and copy the message](docs/phone.md)**
 
-This makes AI video clips, so the look is different from the pictures on this page.
+![Four pictures: a boy waits on a roof with a red kite, flies it to a girl on the next roof, the string breaks, and they meet at night. Every line of the song is written on the walls](docs/code.webp)
+
+*Claude made this from the file, four song lines and "choose a story for me". Code only, no graphics card needed.*
 
 ## Way 3: your own story, with an AI app on a computer
 
-Have your own idea? Claude Code, Codex or Antigravity can build it for you. You need a laptop or computer, but **you don't need Blender**.
+Have your own idea? Claude Code, Codex or Antigravity can build it for you. You need a laptop or computer, but **no Blender and no graphics card**. The AI makes the video with code.
 
 **1.** Paste this in your AI app's chat:
 
 ```text
 Install this skill for me and check that it works: https://github.com/SirjanSingh/mohalla-motion
-Follow the "For your AI app" steps in its README. I want the way without Blender. Ask me before installing anything that is missing.
+Follow the "For your AI app" steps in its README. I want the way without Blender, made with code. Ask me before installing anything that is missing.
 ```
 
 **2.** Close the app, open it again, and tell it your idea:
 
 ```text
-Use the mohalla-motion skill, without Blender. Make a song video with song.mp3, starting at 0:42.
+Use the mohalla-motion skill. Make a song video using code, without Blender, with song.mp3, starting at 0:42.
 My idea: an old man flies a kite on a roof, and a small kid joins him.
 ```
 
@@ -72,20 +74,20 @@ My idea: an old man flies a kite on a roof, and a small kid joins him.
 The `song-to-reel` skill comes with it. It directs the film line by line: every line of the song makes something happen, the words are built into the scenery, and the end leads back to the start.
 
 ```text
-Use the song-to-reel skill. Make a Reel from song.mp3, from 0:42 to 0:57, in voxel style without Blender.
-I will paste the lyrics. Show me the story, a timed plan and one picture before you make the video.
+Use the song-to-reel skill. Make a Reel from song.mp3, from 0:42 to 0:57, in voxel style, using code, without Blender.
+I will paste the lyrics. Put every line in the video, exactly as I type it. Show me the story, a timed plan and one picture before you make the video.
 ```
 
 New to this? The [simple guide](https://paaji-trains-ai.vercel.app/guide) shows every step.
 
 ## Which way is for me?
 
-| | Browser | Phone prompt | AI app | AI app with Blender |
+| | Browser | Phone, in a chat | AI app | AI app with Blender |
 |---|---|---|---|---|
 | Story | Three to pick from | Any idea | Any idea | Any idea |
-| You need | Chrome or Safari | An AI chat and a video app, age 18+ | A computer and an AI app | Also Blender and a graphics card |
-| Look | Cubes | Any look, AI video | Cubes | Cubes or smooth cartoon, softer light |
-| Time to draw 15 seconds | Under a minute on a good laptop | A few minutes for each clip | Under a minute on a good laptop | 10 to 20 minutes |
+| You need | Chrome or Safari | The free Claude app | A computer and an AI app | Also Blender and a graphics card |
+| Look | Cubes | Cubes | Cubes | Cubes or smooth cartoon, softer light |
+| Time to draw 15 seconds | Under a minute on a good laptop | A few minutes | Under a minute on a good laptop | 10 to 20 minutes |
 
 It can also [write a name or lyrics on a wall](docs/more.md#name-or-lyrics-on-a-wall) in a 3D gali.
 
@@ -112,7 +114,7 @@ If someone asked you to install this:
    | Antigravity | `~/.gemini/config/skills/mohalla-motion` |
 
 3. **Without Blender** (the usual way): it needs only Python 3.9 or newer and Chrome or Edge. Test it with `python <that folder>/scripts/web.py new test`, then `web.py sheet test`, and show them `test/all-shots.jpg` (`python3` on Mac and Linux). Look at the picture yourself first.
-   `song-to-reel` needs nothing more to plan and direct. Its video checker also uses FFmpeg and Pillow, so ask before installing those.
+   `song-to-reel` can also draw the whole film with Python alone (`code_reel.py`), when there is no Chrome or graphics card. That and its video checker need NumPy, Pillow and FFmpeg, so ask before installing those.
 4. **With Blender**, only if they ask for it: run `gali.py doctor` in the same folder, list anything marked NEED and ask before installing it. Run `gali.py setup`, then `reel.py example train` and `reel.py sheet train`, and show them `train/all-shots.jpg`.
 5. **A name on a wall**, if they ask for it: `gali.py doctor`, `gali.py setup`, then `gali.py still my-gali --name PAAJI`.
 6. Tell them to close the app, open it again and type `Use the mohalla-motion skill. Make a song video with song.mp3.`
