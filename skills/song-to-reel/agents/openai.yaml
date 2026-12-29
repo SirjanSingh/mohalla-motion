@@ -1,0 +1,4 @@
+interface:
+  display_name: "Song to Reel"
+  short_description: "Direct and animate cinematic song lyric Reels"
+  default_prompt: "Use $song-to-reel to turn my chosen verse into a cinematic Reel with lyrics built into the scenery."

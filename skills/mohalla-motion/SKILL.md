@@ -12,7 +12,9 @@ Three things it makes. The user says what they want in plain words; you do every
 | The same with softer light, smooth cartoon people and more props | **Song video with Blender**. Needs Blender and a graphics card, and takes 10 to 20 minutes |
 | A name or lyrics on a wall in a gali | **Name or lyrics on the wall**, further down. Works on any computer |
 
-If they did not say, use **Without Blender** and offer Blender at the end. On a phone, or if they only want to change words and colours, send them to https://paaji-trains-ai.vercel.app/make, where nothing is installed.
+**Do they want the song's lyrics to be part of the scenery, a film that follows the singer line by line, or a seamless loop?** Use the `song-to-reel` skill for the story, words and approval if it is installed, and the commands here to draw it. It is in the same repo. For a quick Reel, stay here.
+
+If they did not say, use **Without Blender** and offer Blender at the end. On a phone, or if they only want to change words and colours, send them to https://paaji-trains-ai.vercel.app/make, where nothing is installed. For a story of their own on a phone: https://paaji-trains-ai.vercel.app/guide#phone.
 
 `WEB` means `python <this skill's folder>/scripts/web.py`, `REEL` means `python <this skill's folder>/scripts/reel.py` and `GALI` means `python <this skill's folder>/scripts/gali.py` (`python3` on Mac and Linux).
 
